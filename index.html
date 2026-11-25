@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTで作るデジタル手帳 ― 作り方とプロンプト</title>
+<meta name="description" content="ChatGPTで花柄の背景を作り、デジタル手帳のページにして、Etsyに出品するまでの手順と、コピーして使えるプロンプト集。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:44px 6px 8px; }
+  .eyebrow{ color:var(--accent); font-weight:800; letter-spacing:.14em; font-size:24px; margin:0; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+  .price{ width:100%; border-collapse:collapse; margin:10px 0; font-size:15.5px; }
+  .price td{ border-bottom:1px solid var(--line); padding:8px 4px; }
+  .price td:last-child{ text-align:right; white-space:nowrap; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">マーシー式</p>
+  <h1>ChatGPTで作るデジタル手帳<br>作り方とプロンプト</h1>
+  <p>動画で紹介した3ステップを、そのまま真似できる形にまとめました。<br>プロンプトはコピーして、そのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>ChatGPTで、手帳の背景になる「柄」の画像を作る</li>
+      <li>柄の画像とプロンプトを入れて、手帳のページを作る</li>
+      <li>ページをPDFにまとめて、Etsyに出品する</li>
+    </ol>
+  </div>
+  <p>在庫を持つ必要はありません。ただし、出品には手数料がかかります（下の「注意点」を見てください）。この資料は作り方の手順であり、収益を保証するものではありません。</p>
+  <p class="dl"><a href="downloads/デジタル手帳-作り方とプロンプト.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>柄の背景を作る</h2>
+  <p>ChatGPTを開いて、下のプロンプトを送ります。</p>
+  <h3>プロンプト1（柄を作る）</h3>
+  <pre id="prompt-1">かわいい花柄のシームレスパターンを作ってください。
+ピンクと白の小花に、緑の葉っぱを散らした、やさしい色合いのデザインでお願いします。
+手帳の背景に使うので、文字は入れないでください。
+印刷しても粗くならないよう、高解像度で作ってください。</pre>
+  <button class="btn" type="button" data-copy="prompt-1" data-status="st1">プロンプト1をコピー</button>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <p>英語で頼むと、イメージどおりになりやすい場合があります。こちらも使えます。</p>
+  <pre id="prompt-1en">Create a seamless floral pattern with small pink and white flowers and green leaves, in soft pastel colors. No text. High resolution, suitable as a planner background.</pre>
+  <button class="btn" type="button" data-copy="prompt-1en" data-status="st1en">英語版をコピー</button>
+  <p class="status" id="st1en" role="status" aria-live="polite"></p>
+  <ul>
+    <li>気に入らなければ「もっと淡い色で」「花を小さく」など一言足して、作り直してもらいます</li>
+    <li>色と柄を変えるだけで何種類も作れます。これがシリーズ化の元になります</li>
+    <li>画像生成は、プランによって1日に作れる回数が決まっている場合があります</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">02</span>手帳のページを作る</h2>
+  <p>ステップ1で作った柄の画像を添付して、下のプロンプトを送ります。</p>
+  <h3>プロンプト2（ページを作る）</h3>
+  <pre id="prompt-2">添付した花柄の画像を背景に、印刷用のデイリープランナーを作ってください。
+・A4縦サイズ
+・花柄はページの外周だけに配置して、中央は書き込みスペースを広く空ける
+・入れる項目：日付、時間割（6時から22時）、今日の優先事項3つ、To Doのチェック欄、メモ欄
+・文字は読みやすい濃い色で、英語表記でお願いします</pre>
+  <button class="btn" type="button" data-copy="prompt-2" data-status="st2">プロンプト2をコピー</button>
+  <p class="status" id="st2" role="status" aria-live="polite"></p>
+  <ul>
+    <li>「デイリープランナー」を「ウィークリープランナー」「マンスリープランナー」に変えると、別のページが作れます</li>
+    <li>項目も自由に変えられます（例：習慣のチェック表、水を飲んだ量の記録欄など）</li>
+    <li>できた画像は保存して、ページの種類ごとに繰り返し、セット分をそろえます</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">03</span>PDFにまとめて、Etsyに出品する</h2>
+  <ol>
+    <li>作ったページ画像をPDFにまとめます（無料のツールで大丈夫です。大きさはA4でそろえます）</li>
+    <li>Etsyでショップを開き、デジタル商品として出品します。出品のときに、作ったPDFをアップロードします</li>
+    <li>出品のときは、AIを使ったことを開示する選択をします（下の「注意点」参照）</li>
+    <li>タイトルと説明文は、下のプロンプトで下書きを作ると早いです</li>
+  </ol>
+  <h3>プロンプト3（出品文の下書き）</h3>
+  <pre id="prompt-3">Etsyで販売するデジタル手帳の、商品タイトルと説明文の下書きを作ってください。
+・タイトルは検索されやすい英語で、100文字以内
+・説明文には、内容（ページの種類と枚数）、使い方（印刷して使う、タブレットで使う）、ファイル形式（PDF）を入れる
+・最後に「この商品はAIツールを使って作成し、人の手で確認と調整をしています」という一文を入れる
+・売れることを保証するような表現は使わない</pre>
+  <button class="btn" type="button" data-copy="prompt-3" data-status="st3">プロンプト3をコピー</button>
+  <p class="status" id="st3" role="status" aria-live="polite"></p>
+  <h3>価格の目安（相場）</h3>
+  <table class="price">
+    <tr><td>1ページのテンプレート</td><td>2〜5ドルくらい</td></tr>
+    <tr><td>数ページのセット</td><td>8〜15ドルくらい</td></tr>
+  </table>
+  <p>販売ガイドなどで紹介されている相場の目安です。最初はセットにして出すと、選ばれやすくなります。</p>
+  <h3>うまくいくコツ</h3>
+  <ul>
+    <li>柄と色を変えて、シリーズで出す（春は桜、秋は紅葉など、季節の柄は時期に合うと強いです）</li>
+    <li>デイリー・ウィークリー・マンスリーをセットにする</li>
+    <li>自分でも印刷して使ってみて、書きにくいところは先に直す</li>
+  </ul>
+</section>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。最新の金額は、Etsy公式の手数料のページで確認してください</li>
+      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。人の関与なしに自動で作っただけの出品は禁止されています。必ず自分の目で確認と調整をしてから出品してください（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
+      <li><strong>他人のデザインを真似しない</strong>：柄やレイアウトは、自分で作ったものを使ってください</li>
+      <li>売れるかどうかは、商品と時期によります。無理のない範囲で、小さく始めてください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
