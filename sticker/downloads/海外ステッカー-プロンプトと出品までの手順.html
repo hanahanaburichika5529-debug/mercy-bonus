@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTで作る海外ステッカー ― プロンプトと出品までの手順（資料）</title>
+<meta name="description" content="ChatGPTで海外ステッカーを作ってEtsyに出品するまでの手順と、そのまま使えるプロンプト集（特典資料）。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --accent-deep:#c85a28; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; --dark:#2e2622; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px;
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(226,112,58,.10) 1.2px, transparent 1.3px);
+    background-size:22px 22px; }
+  .brand-band{ background:linear-gradient(135deg,#f08a4b 0%,var(--accent) 55%,var(--accent-deep) 100%); color:#fff; text-align:center; font-weight:900; font-size:36px; letter-spacing:.35em; text-indent:.35em; padding:22px 0 20px; border-bottom:6px solid var(--accent-deep); box-shadow:0 4px 18px rgba(200,90,40,.25); }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:34px 6px 4px; }
+  .chip{ display:inline-block; background:#fff; color:var(--accent-deep); border:1.5px solid var(--pink); border-radius:999px; padding:2px 16px; font-size:13.5px; font-weight:800; letter-spacing:.12em; }
+  h1{ font-size:29px; line-height:1.45; margin:14px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  .divider{ display:flex; align-items:center; justify-content:center; gap:8px; margin:20px auto 2px; }
+  .divider::before,.divider::after{ content:""; height:2px; width:64px; border-radius:2px; background:linear-gradient(90deg,transparent,var(--pink)); }
+  .divider::after{ background:linear-gradient(90deg,var(--pink),transparent); }
+  .divider span{ width:8px; height:8px; border-radius:50%; background:var(--accent); }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 22px; margin-top:24px; box-shadow:0 8px 24px rgba(226,112,58,.08); }
+  h2{ font-size:21px; margin:0 0 12px; line-height:1.5; display:flex; align-items:center; gap:.55em; }
+  h2 .no{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:2em; height:2em; border-radius:50%; background:linear-gradient(135deg,#f08a4b,var(--accent-deep)); color:#fff; font-size:15px; font-weight:900; letter-spacing:.03em; box-shadow:0 3px 8px rgba(200,90,40,.35); }
+  h3{ font-size:17px; margin:22px 0 8px; padding-left:.55em; border-left:4px solid var(--pink); line-height:1.5; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  .prompt-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px 0 0; }
+  .prompt-label{ font-size:12.5px; font-weight:800; letter-spacing:.14em; color:var(--accent-deep); }
+  pre{ background:var(--dark); color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:8px 0 6px; font-family:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
+  .btn{ display:inline-block; background:linear-gradient(135deg,#f08a4b,var(--accent-deep)); color:#fff; border:none; border-radius:999px; padding:9px 20px; font-size:14.5px; font-weight:700; cursor:pointer; margin:0; box-shadow:0 3px 10px rgba(200,90,40,.30); }
+  .btn:active{ opacity:.85; }
+  .status{ color:var(--accent-deep); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ display:flex; flex-direction:column; gap:10px; margin:4px 0 6px; }
+  .flow-step{ display:flex; align-items:flex-start; gap:12px; background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:12px 14px; }
+  .flow-step .n{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:1.9em; height:1.9em; border-radius:50%; background:#fff; border:2px solid var(--accent); color:var(--accent-deep); font-weight:900; font-size:14px; margin-top:.15em; }
+  .flow-step p{ margin:0; }
+  .sample{ margin:14px 0 4px; }
+  .sample img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .sample figcaption{ font-size:13.5px; color:var(--sub); text-align:center; margin-top:6px; }
+  .warn{ background:#fff4e5; border-left:5px solid #e8a33d; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .check ul{ list-style:none; margin:0; }
+  .check li{ position:relative; padding-left:1.7em; margin:7px 0; }
+  .check li::before{ content:""; position:absolute; left:0; top:.32em; width:1.05em; height:1.05em; border:2px solid var(--accent); border-radius:4px; background:#fff; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:36px; }
+  @media print{
+    body{ background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    main{ max-width:none; padding:0 8px 24px; }
+    section{ box-shadow:none; break-inside:avoid; }
+    .btn,.status{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <span class="chip">特典資料</span>
+  <h1>ChatGPTで作る海外ステッカー<br>プロンプトと出品までの手順</h1>
+  <p>マーシー（@mercy_ai_fukugyo）の動画「ChatGPTで作る海外ステッカー」の特典資料です。<br>動画で紹介した作り方を、そのまま真似できる形にまとめました。プロンプトはコピーしてそのまま使えます。</p>
+  <div class="divider"><span></span></div>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <div class="flow-step"><span class="n">1</span><p>ChatGPTにプロンプトを送って、ステッカーを生成する</p></div>
+    <div class="flow-step"><span class="n">2</span><p>販売する時のタイトルと説明文も、ChatGPTに作ってもらう</p></div>
+    <div class="flow-step"><span class="n">3</span><p>Etsyに画像と文章を貼って、出品する</p></div>
+  </div>
+  <p>在庫を持つ必要はありません。ただし、出品には手数料がかかります（下の「注意点」を見てください）。この資料は作り方の手順であり、収益を保証するものではありません。動画で紹介した売上は、レビュー件数など販売事例からの推定です。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>今回使ったプロンプト（コピペ用）</h2>
+  <p>ChatGPTを開いて、下のプロンプトを貼ります。動画で使ったものと同じ文面です。</p>
+  <div class="prompt-head"><span class="prompt-label">PROMPT</span><button class="btn" type="button" data-copy="prompt-1" data-status="st1">プロンプトをコピー</button></div>
+  <pre id="prompt-1">白い子猫とコーヒーのかわいいステッカーを24個作ってください。
+1つずつ切り離せるデザインで、色はパステルでお願いします。</pre>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <ul>
+    <li>できたステッカーは、1つずつ切り離せるデザインになっているか、拡大して確認してから保存します</li>
+    <li>画像生成は、プランによって1日に作れる回数が決まっている場合があります</li>
+  </ul>
+  <h3>完成見本</h3>
+  <p>上のプロンプトで実際にできる見本です。白い子猫とコーヒーのステッカーが24個、1つずつ切り離せる形でそろいます。</p>
+  <figure class="sample"><img src="../images/sample-sheet.png" alt="白い子猫とコーヒーのステッカー24個の完成見本"><figcaption>完成見本（24個セット）</figcaption></figure>
+  <figure class="sample"><img src="../images/sample-usage.png" alt="手帳のそばにステッカーを並べた使い方のイメージ"><figcaption>使い方のイメージ（手帳やジャーナルに貼る）</figcaption></figure>
+  <h3>テーマの差し替え例</h3>
+  <p>「白い子猫とコーヒー」の部分を変えるだけで、別のステッカーが作れます。</p>
+  <ul>
+    <li><strong>食べ物</strong>：いちごと紅茶のかわいいステッカーを24個作ってください。1つずつ切り離せるデザインで、色はパステルでお願いします。</li>
+    <li><strong>動物</strong>：柴犬と桜のかわいいステッカーを24個作ってください。1つずつ切り離せるデザインで、色はパステルでお願いします。</li>
+    <li><strong>季節もの</strong>：ハロウィンのかぼちゃとおばけのかわいいステッカーを24個作ってください。1つずつ切り離せるデザインで、色はパステルでお願いします。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">02</span>タイトルと説明文も作ってもらう</h2>
+  <p>作っただけでは売れません。決め手は、販売する時の文章です。同じチャットで、下のプロンプトを送ります。</p>
+  <h3>プロンプト2（タイトル・説明文作成用）</h3>
+  <div class="prompt-head"><span class="prompt-label">PROMPT</span><button class="btn" type="button" data-copy="prompt-2" data-status="st2">プロンプト2をコピー</button></div>
+  <pre id="prompt-2">このステッカーセット（白い子猫とコーヒー、24個、パステルカラー）の、Etsyで販売する商品タイトルと説明文の下書きを作ってください。
+・タイトルは検索されやすい英語で、140文字以内を目安にする
+・説明文には、内容（テーマと個数）、使い方（手帳・ジャーナルなど）、ダウンロード形式（PNG・デジタルデータ）を入れる
+・タグは13個、英語で出す
+・最後に「この商品はAIツールを使って作成し、人の手で確認と調整をしています」という一文を入れる
+・売れることを保証するような表現は使わない</pre>
+  <p class="status" id="st2" role="status" aria-live="polite"></p>
+  <h3>できた文章の例</h3>
+  <p>上のプロンプトで作った文章の例です（動画の販売文の画面と同じ内容）。テーマを変えたら、タイトルと説明文も作り直します。</p>
+  <pre>Title
+Kawaii Coffee Cat Digital Stickers
+24 Cute PNG Designs
+
+Description
+Perfect for planners and journals
+Instant download after purchase</pre>
+</section>
+
+<section>
+  <h2><span class="no">03</span>Etsyに出品する</h2>
+  <ol>
+    <li>Etsyでショップを開き、出品（リスティング）の作成を始めます</li>
+    <li>商品の種類で「デジタルアイテム」を選びます</li>
+    <li>サムネイル画像と、ステップ1で作ったステッカーの画像ファイル（24個分）をアップロードします</li>
+    <li>タイトル・説明文・タグは、ステップ2で作った下書きを貼ってから調整すると早いです</li>
+    <li>出品のときは、AIを使ったことを開示する選択をします（下の「注意点」参照）</li>
+    <li>価格と内容を確認して、公開します</li>
+  </ol>
+  <p>Etsyは、画面下部の言語設定で「日本語」を選ぶと日本語表示で進められます（表示は変わることがあるので、見つからない場合はアカウント設定から言語を確認してください）。英語が分からなくても、日本語でできて在庫リスクなしで始められます。</p>
+  <h3>出品前のチェックリスト</h3>
+  <div class="check">
+    <ul>
+      <li>24個のステッカーがそろっている</li>
+      <li>1つずつ切り離せるデザインになっている</li>
+      <li>キャラクターやブランドなど、他人の権利に触れる絵が入っていない</li>
+      <li>タイトル・説明文・タグ13個を入れた</li>
+      <li>AI使用の開示を選んだ</li>
+      <li>サムネイルで、ステッカーの雰囲気が伝わる</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。最新の金額は、Etsy公式の手数料のページで確認してください</li>
+      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。人の関与なしに自動で作っただけの出品は禁止されています。必ず自分の目で確認と調整をしてから出品してください（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
+      <li><strong>生成した画像の利用条件を確認してください</strong>：生成した画像の使い方（商用利用の可否など）は、ChatGPTとEtsyの規約を確認してください（規約は変わることがあります）</li>
+      <li><strong>他人のキャラクターやブランドロゴは使わない</strong>：実在のキャラクター、ブランドのロゴ、有名人の似顔絵などを連想させる絵は出品できません。他人のデザインの真似もしないでください</li>
+      <li>売れるかどうかは、商品と時期によります。動画で紹介した売上は販売事例からの推定であり、収益を保証するものではありません。無理のない範囲で、小さく始めてください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。よかったらフォローして、次の作り方も受け取ってください。</p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
