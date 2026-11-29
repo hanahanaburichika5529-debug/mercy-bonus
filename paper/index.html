@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTで作るデジタルペーパー ― 柄づくりからEtsy出品まで</title>
+<meta name="description" content="売れやすい柄のリサーチ方法と、ChatGPTでデジタルペーパーを作ってEtsyに出品するまでの手順、そのまま使えるプロンプト集。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <h1>ChatGPTで作るデジタルペーパー<br>柄づくりからEtsy出品まで</h1>
+  <p>動画で紹介した作り方を、そのまま真似できる形にまとめました。<br>売れやすい柄のリサーチ方法と、プロンプトはコピーしてそのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>Etsyで、売れやすい柄をリサーチする</li>
+      <li>ChatGPTにプロンプトを貼って、デザイン案を12枚分出してもらう</li>
+      <li>その案をもとに、柄のイラストを作ってもらう</li>
+      <li>Canvaでサイズを整えて、柄をセットにする</li>
+      <li>説明文も作ってもらって、Etsyに出品する</li>
+    </ol>
+  </div>
+  <p>在庫を持つ必要はありません。ただし、出品には手数料がかかります（下の「注意点」を見てください）。この資料は作り方の手順であり、収益を保証するものではありません。</p>
+  <p class="dl"><a href="downloads/デジタルペーパー-作り方とプロンプト.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2>作り方を動画で見る</h2>
+  <p>全体の流れを、パソコンが苦手な人向けに1つずつ説明する動画です。読み上げに合わせた字幕が付いているので、流しながら本文を読むこともできます。まず動画でイメージをつかんでから、下の手順に進むのがおすすめです。</p>
+  <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+
+<section>
+  <h2>動画の台本（全文）</h2>
+  <p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+  <h3>全体の流れ</h3>
+  <p>デジタルペーパーって、絵が描けなくても作れます。</p>
+  <p>デジタルペーパーは、背景に使う柄の素材です。</p>
+  <p>パソコンが苦手でも大丈夫。この動画で、手順を1つずつ説明します。</p>
+  <p>やることは5つ。リサーチする。案を出す。イラストにする。整える。出品する。順番に説明します。</p>
+  <h3>使うもの（3つのサービスとプロンプト）</h3>
+  <p>使うものは、3つのサービスです。</p>
+  <p>Etsyは、世界最大級のオンラインマーケット。柄を調べるのも、売るのも、ここです。</p>
+  <p>ChatGPTは、文章や画像を作ってくれる、AIのサービスです。</p>
+  <p>Canvaは、画像のサイズを整える道具。プロンプトは、AIへのお願い文のことです。</p>
+  <h3>ステップ1 リサーチ（検索で調べる）</h3>
+  <p>ステップ1は、売れやすい柄をリサーチすることです。</p>
+  <p>作り始める前に、Etsyで、今どんな柄が人気かを確認します。</p>
+  <p>見る場所は、Etsyの検索窓です。</p>
+  <p>検索の言葉は、digital paper、digital paper pack、scrapbook paper、などです。</p>
+  <h3>ステップ1 人気商品の見方</h3>
+  <p>検索結果の、上のほうに出てくる商品を開きます。</p>
+  <p>Bestsellerのバッジ、つまり人気の印が付いた商品も目安になります。</p>
+  <p>商品ページでは、レビューの件数と評価を確認します。</p>
+  <p>レビューが多いのは、長く売れ続けている目安です。1万件を超えている人気商品もあります。</p>
+  <p>柄のテーマ、色の組み合わせ、セットの枚数、サムネイル、つまり一覧で最初に見える画像の見せ方をメモします。</p>
+  <h3>ステップ1 テーマの拾い方</h3>
+  <p>テーマの拾い方は、3つあります。</p>
+  <p>1つ目は、季節やイベント。春の花、ハロウィン、クリスマスなどです。</p>
+  <p>時期の少し前に出すのがコツです。</p>
+  <p>2つ目は、用途。スクラップブッキングやカード作りなど、買う人の使い道から考えます。</p>
+  <p>3つ目は、色。パステルや、くすみカラー、アースカラーなど、人気商品に多い組み合わせを拾います。</p>
+  <p>補助として、eRankという、無料プランのある調査道具で、検索されている言葉を調べる方法もあります。</p>
+  <p>人気の柄をそのまま真似するのではなく、テーマと切り口の参考までにしてください。</p>
+  <h3>ステップ2 プロンプト1を貼る</h3>
+  <p>ステップ2は、デザイン案を12枚分出してもらうことです。</p>
+  <p>ChatGPTを開いて、このページのプロンプト1をコピーして貼ります。</p>
+  <p>テーマの部分は、ステップ1のリサーチで決めたテーマに置き換えてください。</p>
+  <p>たとえば、テーマは春の野花、で統一する、という形です。</p>
+  <h3>ステップ2 案の中身と直し方</h3>
+  <p>プロンプト1で頼んでいるのは、12案を番号つきのリストで出すことです。</p>
+  <p>各案には、モチーフ、つまり花や葉、幾何学模様などの絵柄を書いてもらいます。</p>
+  <p>メインカラーは2色か3色。雰囲気は、かわいい、大人っぽい、レトロ、などです。</p>
+  <p>12案は少しずつ変えて、セットにしたときに統一感が出るようにしてもらいます。</p>
+  <p>気に入った案がなければ、もっと淡い色合いで、と一言足して、出してもらい直します。</p>
+  <p>テーマを変えるだけで、別のセットの元になります。</p>
+  <p>季節ごとに繰り返せます。</p>
+  <h3>ステップ3 イラストにしてもらう</h3>
+  <p>ステップ3は、選んだ案をイラストにしてもらうことです。</p>
+  <p>デザイン案の中から1つ選んで、同じチャットでプロンプト2を送ります。</p>
+  <p>シームレスパターン、つまり上下左右がつながる、継ぎ目のない柄にしてもらいます。</p>
+  <p>色は案のメインカラーを基調にして、文字は入れません。</p>
+  <p>大きさは12×12インチ相当の高解像度で、背景いっぱいに柄を敷き詰めてもらいます。</p>
+  <p>英語で頼むと、イメージどおりになりやすい場合があります。英語版のプロンプトも、このページにあります。</p>
+  <h3>ステップ3 確認して保存</h3>
+  <p>できたら、まず確認です。画像を拡大して、継ぎ目が目立たないか、細部がつぶれていないかを見ます。</p>
+  <p>大丈夫だったら保存します。</p>
+  <p>これを、案を変えながら12枚分繰り返します。</p>
+  <p>画像生成は、プランによって1日に作れる回数が決まっている場合があります。</p>
+  <h3>ステップ4 Canvaで整える</h3>
+  <p>ステップ4は、Canvaでサイズを整えて、柄のセットを作ることです。</p>
+  <p>Canvaでカスタムサイズを選び、3600×3600ピクセルのデザインを作ります。</p>
+  <p>これは、12×12インチ、300dpi相当の大きさです。</p>
+  <p>ステップ3の柄イラストを、パソコンから送って、画面いっぱいに配置します。</p>
+  <p>ページを複製しながら、12枚分を同じ手順でそろえます。</p>
+  <p>色と柄が違っても、テーマと雰囲気がそろっていると、セットとしての統一感が出ます。</p>
+  <p>最後に、JPG、またはPNGでダウンロードします。</p>
+  <p>無料プランでは、あとからサイズ変更ができないことがあります。</p>
+  <p>最初から3600×3600ピクセルで作るのが安全です。</p>
+  <p>セットの見本画像、サムネイル用も作っておくと、出品が早くなります。</p>
+  <h3>ステップ5 出品の操作</h3>
+  <p>ステップ5は、Etsyに出品することです。</p>
+  <p>出品は、商品ページを作って公開すること。まずEtsyでショップ、自分のお店を開きます。</p>
+  <p>商品の種類は、デジタルアイテム、つまりデータで届く商品を選びます。</p>
+  <p>サムネイル画像と、ステップ4で作った12枚セットのファイルを、パソコンから送って載せます。</p>
+  <p>タイトル、説明文、タグは、このあと説明するプロンプト3で下書きを作ってから調整します。</p>
+  <p>出品のときは、AIを使ったことを開示する選択をします。</p>
+  <p>価格と内容を確認して、公開します。</p>
+  <h3>ステップ5 プロンプト3で文章作り</h3>
+  <p>文章の下書きは、プロンプト3で作ってもらいます。</p>
+  <p>このページのプロンプト3をコピーして、ChatGPTに貼るだけです。</p>
+  <p>タイトルは、検索されやすい英語で、140文字以内を目安に。</p>
+  <p>説明文には、柄のテーマと枚数、サイズとファイル形式、使い方を入れてもらいます。</p>
+  <p>使い方は、スクラップブッキング、ジャンクジャーナル、カード作り、などです。</p>
+  <p>タグは13個、英語で出してもらいます。</p>
+  <p>最後に、「AIツールを使って作成し、人の手で確認と調整をしています」という一文も入れてもらいます。</p>
+  <p>売れることを保証するような表現は、使わない決まりにしています。</p>
+  <h3>ステップ5 公開前のチェック</h3>
+  <p>公開する前のチェックです。</p>
+  <p>柄の継ぎ目が目立たないか、拡大して確認したか。</p>
+  <p>サイズは3600×3600ピクセル、形式はJPG、またはPNGでそろえたか。</p>
+  <p>12枚のセットがそろっているか。他人の権利に触れる柄が入っていないか。</p>
+  <p>タイトル、説明文、タグ13個を入れたか。AI使用の開示を選んだか。</p>
+  <p>サムネイルで、柄の雰囲気が伝わるか。全部にチェックが付いたら公開です。</p>
+  <h3>注意点（手数料と開示と権利）</h3>
+  <p>最後に、注意点が3つあります。</p>
+  <p>1つ目、手数料。出品料が1件0.20ドル、売れた時の取引手数料が6.5パーセント、などがかかります。</p>
+  <p>最新の金額は、Etsy公式の手数料のページで確認してください。</p>
+  <p>2つ目、AI使用の開示です。</p>
+  <p>出品の時に開示を選んで、説明文にも明記する決まりです。</p>
+  <p>人の関与なしに、自動で作っただけの出品は禁止。必ず自分の目で確認と調整をしてから出品してください。</p>
+  <p>3つ目、他人の権利です。</p>
+  <p>実在のキャラクター、ブランドのロゴ、有名人の似顔絵を連想させる柄は、出品できません。</p>
+  <p>他人のデザインの真似もしないでください。</p>
+  <p>売れるかどうかは、商品と時期によります。無理のない範囲で、小さく始めてください。</p>
+  <h3>締め</h3>
+  <p>プロンプトは、このページに全部置いてあります。</p>
+  <p>コピーして、そのまま使えます。</p>
+  <p>これからも作り方を出していくので、マーシーをフォローしてね。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>売れやすい柄をリサーチする</h2>
+  <p>作り始める前に、Etsy（世界最大級のオンラインマーケット）で「今どんな柄が人気か」を確認します。ここで見たテーマが、このあとのプロンプトの元になります。</p>
+  <h3>見る場所はEtsyの検索</h3>
+  <ol>
+    <li>Etsyの検索窓で「digital paper」「digital paper pack」「scrapbook paper」などと検索します</li>
+    <li>検索結果の上のほうに出てくる商品や、「Bestseller」のバッジが付いた商品を開きます</li>
+    <li>商品ページで、レビューの件数と評価を確認します（レビューが1万件を超えている人気商品もあります）。レビューが多い＝長く売れ続けている目安です</li>
+    <li>柄のテーマ、色の組み合わせ、セットの枚数、サムネイルの見せ方をメモします</li>
+  </ol>
+  <h3>柄のテーマの拾い方</h3>
+  <ul>
+    <li><strong>季節・イベント</strong>：春の花、ハロウィン、クリスマスなど。時期の少し前に出すのがコツです</li>
+    <li><strong>用途</strong>：スクラップブッキング、ジャンクジャーナル、カード作りなど、買う人の使い道から逆算します</li>
+    <li><strong>色</strong>：人気商品に多い色の組み合わせ（パステル、くすみカラー、アースカラーなど）を拾います</li>
+    <li>補助として、Etsyのキーワード調査ツール「eRank」（無料プランあり）で、検索されている言葉を調べる方法もあります（プランや機能は変わることがあるので、公式サイトで確認してください）</li>
+  </ul>
+  <p>人気商品の柄をそのまま真似するのではなく、テーマと切り口の参考までにしてください（下の「注意点」参照）。</p>
+</section>
+
+<section>
+  <h2><span class="no">02</span>デザイン案を12枚分出してもらう</h2>
+  <p>ChatGPTを開いて、下のプロンプトを貼ります。〔テーマ〕の部分は、ステップ1のリサーチで決めたテーマに置き換えてください。</p>
+  <h3>プロンプト1（デザイン案出し用）</h3>
+  <pre id="prompt-1">デジタルペーパー（背景用の柄素材）のデザイン案を12案、出してください。
+条件はこちらです。
+・テーマは〔春の野花〕で統一する
+・各案に、モチーフ（花・葉・幾何学模様など）、メインカラー2〜3色、雰囲気（かわいい／大人っぽい／レトロなど）を書く
+・12案は同じテーマの中で少しずつ変えて、セットにしたときに統一感が出るようにする
+・実在のキャラクターやブランドを連想させるモチーフは入れない
+番号つきのリストで出してください。</pre>
+  <button class="btn" type="button" data-copy="prompt-1" data-status="st1">プロンプト1をコピー</button>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <ul>
+    <li>気に入った案がなければ「もっと淡い色合いで」など一言足して、出してもらい直します</li>
+    <li>テーマを変えるだけで、別のセットの元になります（季節ごとに繰り返せます）</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">03</span>案をもとにイラストを作ってもらう</h2>
+  <p>デザイン案の中から1つ選んで、同じチャットで下のプロンプトを送ります。12枚分、案を変えながら繰り返します。</p>
+  <h3>プロンプト2（イラスト化の指示用）</h3>
+  <pre id="prompt-2">デザイン案の〔1番〕をもとに、デジタルペーパー用の柄イラストを作ってください。
+・継ぎ目のないシームレスパターン（上下左右がつながる柄）にする
+・色は案のメインカラーを基調にする
+・文字は入れない
+・12×12インチ相当の高解像度で、細部がつぶれないようにする
+背景いっぱいに柄を敷き詰めてください。</pre>
+  <button class="btn" type="button" data-copy="prompt-2" data-status="st2">プロンプト2をコピー</button>
+  <p class="status" id="st2" role="status" aria-live="polite"></p>
+  <p>英語で頼むと、イメージどおりになりやすい場合があります。こちらも使えます。</p>
+  <pre id="prompt-2en">Create a seamless repeating pattern based on the design idea, using its main colors as the base palette. No text. Fill the entire background with the pattern. High resolution, suitable for a 12x12 inch digital paper.</pre>
+  <button class="btn" type="button" data-copy="prompt-2en" data-status="st2en">英語版をコピー</button>
+  <p class="status" id="st2en" role="status" aria-live="polite"></p>
+  <ul>
+    <li>できたイラストは、拡大して「継ぎ目が目立たないか」「細部がつぶれていないか」を確認してから保存します</li>
+    <li>画像生成は、プランによって1日に作れる回数が決まっている場合があります</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">04</span>Canvaでサイズを整えて、セットにする</h2>
+  <ol>
+    <li>Canvaで「カスタムサイズ」を選び、3600×3600px（12×12インチ・300dpi相当）のデザインを作ります</li>
+    <li>ステップ3で作った柄イラストをアップロードして、画面いっぱいに配置します</li>
+    <li>ページを複製しながら、12枚分を同じ手順でそろえます。色と柄が違っても、テーマと雰囲気がそろっているとセットとしての統一感が出ます</li>
+    <li>JPGまたはPNGでダウンロードします</li>
+  </ol>
+  <ul>
+    <li>Canvaの無料プランでは、あとからサイズ変更ができないことがあります。最初から3600×3600pxで作るのが安全です</li>
+    <li>セットの見本画像（サムネイル用）も、同じデザインの中で柄を並べて作っておくと、出品が早くなります</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">05</span>Etsyに出品する</h2>
+  <ol>
+    <li>Etsyでショップを開き、出品（リスティング）の作成を始めます</li>
+    <li>商品の種類で「デジタルアイテム」を選びます</li>
+    <li>サムネイル画像と、ステップ4で作ったファイル（12枚セット）をアップロードします</li>
+    <li>タイトル・説明文・タグは、下のプロンプトで下書きを作ってから調整すると早いです</li>
+    <li>出品のときは、AIを使ったことを開示する選択をします（下の「注意点」参照）</li>
+    <li>価格と内容を確認して、公開します</li>
+  </ol>
+  <h3>プロンプト3（説明文作成用）</h3>
+  <pre id="prompt-3">Etsyで販売するデジタルペーパーセットの、商品タイトル・説明文・タグの下書きを作ってください。
+・タイトルは検索されやすい英語で、140文字以内を目安にする
+・説明文には、内容（柄のテーマと枚数）、サイズとファイル形式（3600×3600px、JPG）、使い方（スクラップブッキング、ジャンクジャーナル、カード作りなど）を入れる
+・タグは13個、英語で出す
+・最後に「この商品はAIツールを使って作成し、人の手で確認と調整をしています」という一文を入れる
+・売れることを保証するような表現は使わない</pre>
+  <button class="btn" type="button" data-copy="prompt-3" data-status="st3">プロンプト3をコピー</button>
+  <p class="status" id="st3" role="status" aria-live="polite"></p>
+  <h3>出品前のチェックリスト</h3>
+  <div class="check">
+    <ul style="margin:0 0 0 1.2em;">
+      <li>柄の継ぎ目が目立たないか、拡大して確認した</li>
+      <li>サイズは3600×3600px、形式はJPGまたはPNGでそろえた</li>
+      <li>12枚のセットがそろっている</li>
+      <li>キャラクターやブランドなど、他人の権利に触れる柄が入っていない</li>
+      <li>タイトル・説明文・タグ13個を入れた</li>
+      <li>AI使用の開示を選んだ</li>
+      <li>サムネイルで、柄の雰囲気が伝わる</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。最新の金額は、Etsy公式の手数料のページで確認してください</li>
+      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。人の関与なしに自動で作っただけの出品は禁止されています。必ず自分の目で確認と調整をしてから出品してください（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
+      <li><strong>著作権・商標に触れる柄は出品しない</strong>：実在のキャラクター、ブランドのロゴ、有名人の似顔絵などを連想させる柄は出品できません。他人のデザインの真似もしないでください</li>
+      <li>売れるかどうかは、商品と時期によります。無理のない範囲で、小さく始めてください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
