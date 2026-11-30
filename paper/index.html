@@ -31,6 +31,13 @@
   .dl{ text-align:center; }
   .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
   .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
   footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
 </style>
 
@@ -73,13 +80,18 @@ section.gate-locked{ opacity:.5; }
       <li>説明文も作ってもらって、Etsyに出品する</li>
     </ol>
   </div>
-  <p>在庫を持つ必要はありません。ただし、出品には手数料がかかります（下の「注意点」を見てください）。この資料は作り方の手順であり、収益を保証するものではありません。</p>
+  <div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+  <p>在庫を持つ必要はありません。</p>
+  <p>ただし、出品には手数料がかかります<br>（下の「注意点」を見てください）。</p>
+  <p>この資料は作り方の手順であり、収益を保証するものではありません。</p>
   <p class="dl"><a href="downloads/デジタルペーパー-作り方とプロンプト.md" download>この資料を保存する（テキスト版）</a></p>
 </section>
 
 <section>
-  <h2>作り方を動画で見る</h2>
-  <p>全体の流れを、パソコンが苦手な人向けに1つずつ説明する動画です。読み上げに合わせた字幕が付いているので、流しながら本文を読むこともできます。まず動画でイメージをつかんでから、下の手順に進むのがおすすめです。</p>
+  <h2>まずはまとめ動画で全体を見る</h2>
+  <p>この特典全体の「まとめ」の動画です。<br>全体の流れを、パソコンが苦手な人向けに、1つずつ説明しています。</p>
+  <p>読み上げに合わせた字幕が付いているので、<br>流しながら本文を読むこともできます。</p>
+  <p>まず動画でイメージをつかんでから、<br>下の手順に進むのがおすすめです。</p>
   <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
 </section>
 
@@ -194,12 +206,13 @@ section.gate-locked{ opacity:.5; }
 
 <section>
   <h2><span class="no">01</span>売れやすい柄をリサーチする</h2>
-  <p>作り始める前に、Etsy（世界最大級のオンラインマーケット）で「今どんな柄が人気か」を確認します。ここで見たテーマが、このあとのプロンプトの元になります。</p>
+  <p>作り始める前に、Etsy（世界最大級のオンラインマーケット）で「今どんな柄が人気か」を確認します。</p>
+  <p>ここで見たテーマが、このあとのプロンプトの元になります。</p>
   <h3>見る場所はEtsyの検索</h3>
   <ol>
     <li>Etsyの検索窓で「digital paper」「digital paper pack」「scrapbook paper」などと検索します</li>
     <li>検索結果の上のほうに出てくる商品や、「Bestseller」のバッジが付いた商品を開きます</li>
-    <li>商品ページで、レビューの件数と評価を確認します（レビューが1万件を超えている人気商品もあります）。レビューが多い＝長く売れ続けている目安です</li>
+    <li>商品ページで、レビューの件数と評価を確認します<br>（レビューが1万件を超えている人気商品もあります）。<br>レビューが多い＝長く売れ続けている目安です</li>
     <li>柄のテーマ、色の組み合わせ、セットの枚数、サムネイルの見せ方をメモします</li>
   </ol>
   <h3>柄のテーマの拾い方</h3>
@@ -207,14 +220,20 @@ section.gate-locked{ opacity:.5; }
     <li><strong>季節・イベント</strong>：春の花、ハロウィン、クリスマスなど。時期の少し前に出すのがコツです</li>
     <li><strong>用途</strong>：スクラップブッキング、ジャンクジャーナル、カード作りなど、買う人の使い道から逆算します</li>
     <li><strong>色</strong>：人気商品に多い色の組み合わせ（パステル、くすみカラー、アースカラーなど）を拾います</li>
-    <li>補助として、Etsyのキーワード調査ツール「eRank」（無料プランあり）で、検索されている言葉を調べる方法もあります（プランや機能は変わることがあるので、公式サイトで確認してください）</li>
+    <li>補助として、Etsyのキーワード調査ツール「eRank」（無料プランあり）で、<br>検索されている言葉を調べる方法もあります<br>（プランや機能は変わることがあるので、公式サイトで確認してください）</li>
   </ul>
   <p>人気商品の柄をそのまま真似するのではなく、テーマと切り口の参考までにしてください（下の「注意点」参照）。</p>
+  <div class="step-media">
+    <img src="media/step1.jpg" alt="ステップ1「人気商品の見方」の説明場面">
+    <video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
 </section>
 
 <section>
   <h2><span class="no">02</span>デザイン案を12枚分出してもらう</h2>
-  <p>ChatGPTを開いて、下のプロンプトを貼ります。〔テーマ〕の部分は、ステップ1のリサーチで決めたテーマに置き換えてください。</p>
+  <p>ChatGPTを開いて、下のプロンプトを貼ります。</p>
+  <p>〔テーマ〕の部分は、ステップ1のリサーチで決めたテーマに置き換えてください。</p>
   <h3>プロンプト1（デザイン案出し用）</h3>
   <pre id="prompt-1">デジタルペーパー（背景用の柄素材）のデザイン案を12案、出してください。
 条件はこちらです。
@@ -229,11 +248,17 @@ section.gate-locked{ opacity:.5; }
     <li>気に入った案がなければ「もっと淡い色合いで」など一言足して、出してもらい直します</li>
     <li>テーマを変えるだけで、別のセットの元になります（季節ごとに繰り返せます）</li>
   </ul>
+  <div class="step-media">
+    <img src="media/step2.jpg" alt="ステップ2「プロンプト1を貼る」の説明場面">
+    <video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
 </section>
 
 <section>
   <h2><span class="no">03</span>案をもとにイラストを作ってもらう</h2>
-  <p>デザイン案の中から1つ選んで、同じチャットで下のプロンプトを送ります。12枚分、案を変えながら繰り返します。</p>
+  <p>デザイン案の中から1つ選んで、同じチャットで下のプロンプトを送ります。</p>
+  <p>12枚分、案を変えながら繰り返します。</p>
   <h3>プロンプト2（イラスト化の指示用）</h3>
   <pre id="prompt-2">デザイン案の〔1番〕をもとに、デジタルペーパー用の柄イラストを作ってください。
 ・継ぎ目のないシームレスパターン（上下左右がつながる柄）にする
@@ -251,6 +276,11 @@ section.gate-locked{ opacity:.5; }
     <li>できたイラストは、拡大して「継ぎ目が目立たないか」「細部がつぶれていないか」を確認してから保存します</li>
     <li>画像生成は、プランによって1日に作れる回数が決まっている場合があります</li>
   </ul>
+  <div class="step-media">
+    <img src="media/step3.jpg" alt="ステップ3「イラストにしてもらう」の説明場面">
+    <video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
 </section>
 
 <section>
@@ -258,13 +288,18 @@ section.gate-locked{ opacity:.5; }
   <ol>
     <li>Canvaで「カスタムサイズ」を選び、3600×3600px（12×12インチ・300dpi相当）のデザインを作ります</li>
     <li>ステップ3で作った柄イラストをアップロードして、画面いっぱいに配置します</li>
-    <li>ページを複製しながら、12枚分を同じ手順でそろえます。色と柄が違っても、テーマと雰囲気がそろっているとセットとしての統一感が出ます</li>
+    <li>ページを複製しながら、12枚分を同じ手順でそろえます。<br>色と柄が違っても、テーマと雰囲気がそろっていると<br>セットとしての統一感が出ます</li>
     <li>JPGまたはPNGでダウンロードします</li>
   </ol>
   <ul>
-    <li>Canvaの無料プランでは、あとからサイズ変更ができないことがあります。最初から3600×3600pxで作るのが安全です</li>
-    <li>セットの見本画像（サムネイル用）も、同じデザインの中で柄を並べて作っておくと、出品が早くなります</li>
+    <li>Canvaの無料プランでは、あとからサイズ変更ができないことがあります。<br>最初から3600×3600pxで作るのが安全です</li>
+    <li>セットの見本画像（サムネイル用）も、<br>同じデザインの中で柄を並べて作っておくと、出品が早くなります</li>
   </ul>
+  <div class="step-media">
+    <img src="media/step4.jpg" alt="ステップ4「Canvaで整える」の説明場面">
+    <video controls playsinline preload="none" poster="media/step4.jpg" src="media/step4.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
 </section>
 
 <section>
@@ -298,14 +333,21 @@ section.gate-locked{ opacity:.5; }
       <li>サムネイルで、柄の雰囲気が伝わる</li>
     </ul>
   </div>
+  <div class="step-media">
+    <img src="media/step5.jpg" alt="ステップ5「出品の操作」の説明場面">
+    <video controls playsinline preload="none" poster="media/step5.jpg" src="media/step5.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
 </section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
 
 <section>
   <h2>注意点</h2>
   <div class="warn">
     <ul style="margin:0 0 0 1.2em;">
-      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。最新の金額は、Etsy公式の手数料のページで確認してください</li>
-      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。人の関与なしに自動で作っただけの出品は禁止されています。必ず自分の目で確認と調整をしてから出品してください（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
+      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。<br>最新の金額は、Etsy公式の手数料のページで確認してください</li>
+      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。<br>人の関与なしに自動で作っただけの出品は禁止されています。<br>必ず自分の目で確認と調整をしてから出品してください<br>（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
       <li><strong>著作権・商標に触れる柄は出品しない</strong>：実在のキャラクター、ブランドのロゴ、有名人の似顔絵などを連想させる柄は出品できません。他人のデザインの真似もしないでください</li>
       <li>売れるかどうかは、商品と時期によります。無理のない範囲で、小さく始めてください</li>
     </ul>
