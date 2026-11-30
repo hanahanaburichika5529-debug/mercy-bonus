@@ -33,6 +33,26 @@
   .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
   footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
 </style>
+
+<style>
+/* ステップチェック式ゲート（2026-12-01追加：進行の仕組みのみ。本文の変更なし） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
 </head>
 <body>
 <div class="brand-band">マーシー式</div>
@@ -315,6 +335,129 @@ document.querySelectorAll("[data-copy]").forEach(function(btn){
     }
   });
 });
+</script>
+
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-paper";
+  var CONFIRMS = ["作る柄のテーマが決まっている", "デザイン案が12案そろっている", "柄イラストが12枚分できている", "3600×3600pxのファイルが12枚そろっている", "Etsyに出品できている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  /* 各ステップの中身（見出し以外）を .step-body に包む */
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  /* 進み具合の表示を、最初のステップの直前に置く */
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  /* 完了表示を、最後のステップの直後に置く */
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  /* 各ステップの最後に、確認の一言とチェックボタンを置く */
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
 </script>
 </body>
 </html>
