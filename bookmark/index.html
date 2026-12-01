@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTで作る塗り絵しおり ― 日本の風景で作ってEtsyに出品するまで</title>
+<meta name="description" content="売れている型のリサーチ方法と、ChatGPTで塗り絵しおりを作ってEtsyに出品するまでの手順、寝る前に任せる自動化の手順、そのまま使えるプロンプト集。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+
+<style>
+/* ステップチェック式ゲート（進行の仕組みのみ） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <h1>ChatGPTで作る塗り絵しおり<br>日本の風景で作ってEtsyに出品するまで</h1>
+  <p>動画で紹介した作り方を、そのまま真似できる形にまとめました。<br>売れている型のリサーチ方法と、プロンプトはコピーしてそのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>Etsyで、売れている型をリサーチする</li>
+      <li>ChatGPTにプロンプトを送って、塗り絵を作る</li>
+      <li>英語の商品名と説明文も作らせる</li>
+      <li>Etsyに出品する</li>
+      <li>寝る前に任せて、量産する</li>
+    </ol>
+  </div>
+  <div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+  <p>在庫を持つ必要はありません。</p>
+  <p>ただし、出品にはアカウント登録と手数料がかかります<br>（下の「注意点」を見てください）。</p>
+  <p>この資料は作り方の手順であり、収益を保証するものではありません。</p>
+  <p class="dl"><a href="downloads/塗り絵しおり-作り方とプロンプト.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2>まずはまとめ動画で全体を見る</h2>
+  <p>この特典全体の「まとめ」の動画です。<br>全体の流れを、パソコンが苦手な人向けに、1つずつ説明しています。</p>
+  <p>読み上げに合わせた字幕が付いているので、<br>流しながら本文を読むこともできます。</p>
+  <p>まず動画でイメージをつかんでから、<br>下の手順に進むのがおすすめです。</p>
+  <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+
+<section>
+  <h2>動画の台本（全文）</h2>
+  <p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+  <h3>全体の流れ</h3>
+  <p>塗り絵しおりって、絵が描けなくても作れます。</p>
+  <p>塗り絵しおりは、印刷して色を塗って使う、しおりの形の線画です。</p>
+  <p>パソコンが苦手でも大丈夫。</p>
+  <p>この動画で、手順を1つずつ説明します。</p>
+  <p>やることは5つ。リサーチする。塗り絵を作る。英語の文章を作る。出品する。寝る前に任せる。順番に説明します。</p>
+  <h3>使うもの（2つのサービスとプロンプト）</h3>
+  <p>使うものは、2つのサービスです。</p>
+  <p>Etsyは、世界最大級のオンラインマーケット。売れている型を調べるのも、売るのも、ここです。</p>
+  <p>ChatGPTは、文章や画像を作ってくれる、AIのサービスです。</p>
+  <p>プロンプトは、AIへのお願い文のことです。</p>
+  <h3>ステップ1 リサーチ（検索で調べる）</h3>
+  <p>ステップ1は、売れている型をリサーチすることです。</p>
+  <p>作り始める前に、Etsyで、今どんな塗り絵しおりが売れているかを確認します。</p>
+  <p>見る場所は、Etsyの検索窓です。</p>
+  <p>検索の言葉は、coloring bookmarks、printable coloring bookmarks、などです。</p>
+  <h3>ステップ1 人気商品の見方</h3>
+  <p>検索結果の、上のほうに出てくる商品を開きます。</p>
+  <p>Bestsellerのバッジ、つまり人気の印が付いた商品も目安になります。</p>
+  <p>動画で紹介した実例は、日本の風景の塗り絵しおり、12枚セットです。</p>
+  <p>1セット299円で、レビューが427件、評価は4.9でした。</p>
+  <p>テーマ、セットの枚数、価格、サムネイル、つまり一覧で最初に見える画像の見せ方をメモします。</p>
+  <h3>ステップ1 テーマは日本の風景</h3>
+  <p>テーマの軸は、日本の風景です。</p>
+  <p>千本鳥居、五重塔、竹林の小径、富士山と湖。</p>
+  <p>合掌造りの集落や、昔ながらの商店街も、海外の人に人気のテーマです。</p>
+  <p>日本の風景を入れると、海外の人に刺さります。これが、この作り方の要点です。</p>
+  <p>人気商品の絵をそのまま真似するのではなく、テーマと切り口の参考までにしてください。</p>
+  <h3>ステップ2 プロンプト1を貼る</h3>
+  <p>ステップ2は、プロンプトを送って、塗り絵を作ることです。</p>
+  <p>ChatGPTを開いて、このページのプロンプト1をコピーして貼ります。</p>
+  <p>モチーフの部分は、ステップ1で決めたテーマに置き換えてください。</p>
+  <p>たとえば、モチーフは千本鳥居、という形です。</p>
+  <h3>ステップ2 確認して保存</h3>
+  <p>できたら、まず確認です。線が太くはっきりしているか。</p>
+  <p>色が付いていないか。塗りやすい余白があるか。しおりの形になっているか。</p>
+  <p>気になるところがあれば、線をもっと太く、と一言足して、作り直してもらいます。</p>
+  <p>大丈夫だったら保存します。</p>
+  <p>テーマを変えながら、12枚分繰り返して、セットにします。</p>
+  <p>画像生成は、プランによって1日に作れる回数が決まっている場合があります。</p>
+  <h3>ステップ3 英語の文章を作らせる</h3>
+  <p>ステップ3は、英語の商品名と説明文を作らせることです。</p>
+  <p>同じチャットで、このページのプロンプト2を送ります。</p>
+  <p>商品名は、検索されやすい英語で作ってもらいます。</p>
+  <p>説明文には、テーマと枚数、使い方、ファイル形式を入れてもらいます。</p>
+  <p>タグは13個、英語で出してもらいます。</p>
+  <p>最後に、「AIツールを使って作成し、人の手で確認と調整をしています」という一文も入れてもらいます。</p>
+  <p>出来上がりの例も、このページに置いてあります。</p>
+  <h3>ステップ4 出品の操作</h3>
+  <p>ステップ4は、Etsyに出品することです。</p>
+  <p>出品は、商品ページを作って公開すること。まず、作った塗り絵をPDFファイルにまとめます。</p>
+  <p>Etsyでショップ、自分のお店を開いて、出品の作成を始めます。</p>
+  <p>商品の種類は、デジタルアイテム、つまりデータで届く商品を選びます。</p>
+  <p>サムネイル画像と、PDFファイルをアップロードします。</p>
+  <p>商品名、説明文、タグは、ステップ3の下書きを貼って調整します。</p>
+  <p>出品のときは、AIを使ったことを開示する選択をします。</p>
+  <p>価格と内容を確認して、公開します。</p>
+  <h3>ステップ4 公開前のチェック</h3>
+  <p>公開する前のチェックです。</p>
+  <p>線が太く、白黒の線画になっているか。12枚のセットがそろっているか。</p>
+  <p>印刷したときに、線がつぶれないか確認したか。</p>
+  <p>キャラクターやブランドなど、他人の権利に触れる絵が入っていないか。</p>
+  <p>英語の商品名と説明文を入れたか。</p>
+  <p>タグ13個を入れたか。AI使用の開示を選んだか。</p>
+  <p>サムネイルで、塗り絵の雰囲気が伝わるか。全部にチェックが付いたら公開です。</p>
+  <h3>ステップ5 寝る前に任せる</h3>
+  <p>ステップ5は、寝る前に任せる、自動化の手順です。</p>
+  <p>寝る前に、このページのプロンプト3を送ります。</p>
+  <p>テーマを1つ決めて、塗り絵を何枚か作ること。英語の文章の下書きも作ること。まとめて頼む形です。</p>
+  <p>分からないところは、勝手に決めず、質問の形で残しておく、とも伝えておきます。</p>
+  <p>使っているプランや機能によって、できる範囲は変わります。</p>
+  <p>朝起きたら、できあがりを自分の目で確認して、気になるところは直しを頼んでから、出品に進んでください。</p>
+  <h3>注意点（手数料と開示と権利）</h3>
+  <p>最後に、注意点が4つあります。</p>
+  <p>1つ目、手数料。出品料が1件0.20ドルです。</p>
+  <p>売れた時の取引手数料が6.5パーセント、などがかかります。</p>
+  <p>最新の金額は、Etsy公式の手数料のページで確認してください。</p>
+  <p>2つ目、AI使用の開示です。</p>
+  <p>出品の時に開示を選んで、説明文にも明記する決まりです。</p>
+  <p>人の関与なしに、自動で作っただけの出品は禁止。必ず自分の目で確認と調整をしてから出品してください。</p>
+  <p>3つ目、他人の権利です。</p>
+  <p>実在のキャラクターや、ブランドのロゴを連想させる絵は、出品できません。</p>
+  <p>4つ目、作った画像の商用利用は、ChatGPTの利用規約の範囲でお願いします。</p>
+  <p>動画で紹介した金額は、海外で売れている商品の実例をもとにした目安です。</p>
+  <p>収益を保証するものではありません。</p>
+  <h3>締め</h3>
+  <p>プロンプトは、このページに全部置いてあります。</p>
+  <p>コピーして、そのまま使えます。</p>
+  <p>これからも作り方を出していくので、マーシーをフォローしてね。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>売れている型をリサーチする</h2>
+  <p>作り始める前に、Etsy（世界最大級のオンラインマーケット）で「今どんな塗り絵しおりが売れているか」を確認します。</p>
+  <p>ここで見たテーマが、このあとのプロンプトの元になります。</p>
+  <h3>見る場所はEtsyの検索</h3>
+  <ol>
+    <li>Etsyの検索窓で「coloring bookmarks」「printable coloring bookmarks」「coloring bookmark set」などと検索します</li>
+    <li>検索結果の上のほうに出てくる商品や、「Bestseller」のバッジが付いた商品を開きます</li>
+    <li>商品ページで、レビューの件数と評価を確認します<br>レビューが多い＝長く売れ続けている目安です</li>
+    <li>テーマ、セットの枚数、価格、サムネイルの見せ方をメモします</li>
+  </ol>
+  <h3>動画で紹介した実例</h3>
+  <ul>
+    <li>日本の風景の塗り絵しおり、12枚セット</li>
+    <li>1セット299円で、レビューが427件、評価は4.9でした</li>
+    <li>これは海外で売れている商品の実例です。金額は目安として見てください</li>
+  </ul>
+  <h3>テーマの拾い方</h3>
+  <ul>
+    <li><strong>軸は日本の風景</strong>：千本鳥居、五重塔、竹林の小径、富士山と湖、合掌造りの集落、昔ながらの商店街など。<br>日本の風景を入れると、海外の人に刺さります</li>
+    <li><strong>季節</strong>：桜（春）、紅葉（秋）など、季節の少し前に出すのがコツです</li>
+    <li><strong>用途</strong>：読書好きへの贈り物、本に挟むしおりとして買う人の使い道から考えます</li>
+  </ul>
+  <p>人気商品の絵をそのまま真似するのではなく、テーマと切り口の参考までにしてください（下の「注意点」参照）。</p>
+  <div class="step-media">
+    <img src="media/step1.jpg" alt="ステップ1「人気商品の見方」の説明場面">
+    <video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>プロンプトを送って塗り絵を作る</h2>
+  <p>ChatGPTを開いて、下のプロンプトを貼ります。</p>
+  <p>〔テーマ〕の部分は、ステップ1のリサーチで決めたテーマに置き換えてください。</p>
+  <h3>プロンプト1（塗り絵作成用）</h3>
+  <pre id="prompt-1">日本の風景の塗り絵を作ってください。
+・しおり型（細長い長方形で、上に穴が1つ）でお願いします
+・モチーフは〔千本鳥居〕です
+・線は太くはっきりと、塗りやすい余白を多めにしてください
+・色は付けず、白黒の線画だけにしてください
+・実在のキャラクターやブランドを連想させる絵は入れないでください
+・印刷できる大きさでお願いします</pre>
+  <button class="btn" type="button" data-copy="prompt-1" data-status="st1">プロンプト1をコピー</button>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <p>英語で頼むと、イメージどおりになりやすい場合があります。こちらも使えます。</p>
+  <pre id="prompt-1en">Create a black-and-white coloring page in a bookmark shape (a tall rectangle with one hole at the top). Motif: Senbon Torii gates. Bold, clear outlines with plenty of white space for easy coloring. Line art only, no colors, no shading. Printable size.</pre>
+  <button class="btn" type="button" data-copy="prompt-1en" data-status="st1en">英語版をコピー</button>
+  <p class="status" id="st1en" role="status" aria-live="polite"></p>
+  <h3>テーマの例（〔テーマ〕に入れ替えるだけ）</h3>
+  <ul>
+    <li>千本鳥居</li>
+    <li>五重塔</li>
+    <li>竹林の小径</li>
+    <li>富士山と湖</li>
+    <li>合掌造りの集落</li>
+    <li>昔ながらの商店街</li>
+    <li>桜並木</li>
+    <li>庭園の灯籠と池</li>
+  </ul>
+  <h3>できた塗り絵の確認</h3>
+  <ul>
+    <li>線が太くはっきりしているか</li>
+    <li>色が付いていないか（白黒の線画か）</li>
+    <li>塗りやすい余白があるか</li>
+    <li>しおりの形になっているか</li>
+  </ul>
+  <p>気になるところがあれば、「線をもっと太く」「余白を多めに」「色を付けないで」など一言足して、作り直してもらいます。<br>大丈夫だったら保存します。<br>テーマを変えながら12枚分繰り返して、セットにします。</p>
+  <ul>
+    <li>画像生成は、プランによって1日に作れる回数が決まっている場合があります</li>
+  </ul>
+  <div class="step-media">
+    <img src="media/step2.jpg" alt="ステップ2「プロンプト1を貼る」の説明場面">
+    <video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>英語の商品名と説明文を作らせる</h2>
+  <p>同じチャットで、下のプロンプトを送ります。</p>
+  <h3>プロンプト2（商品名・説明文作成用）</h3>
+  <pre id="prompt-2">Etsyで販売する塗り絵しおりセットの、英語の商品名・説明文・タグを作ってください。
+・内容は、日本の風景の塗り絵しおり12枚セット（印刷して使うPDFファイル）です
+・商品名は、検索されやすい英語でお願いします
+・説明文には、テーマと枚数、使い方（印刷して、色を塗って、しおりとして使うこと）、ファイル形式（PDF）を入れてください
+・タグは13個、英語で出してください
+・最後に「This item was created using AI tools and reviewed and adjusted by hand.」という一文を入れてください
+・売れることを保証するような表現は使わないでください</pre>
+  <button class="btn" type="button" data-copy="prompt-2" data-status="st2">プロンプト2をコピー</button>
+  <p class="status" id="st2" role="status" aria-live="polite"></p>
+  <h3>出来上がりの例</h3>
+  <ul>
+    <li>商品名：Japanese Coloring Bookmarks Set of 12 — Printable Bookmark Line Art, Japan Scenery</li>
+    <li>説明文の冒頭：Color these bookmarks with torii gates, pagodas, bamboo and Mt. Fuji. Instant download PDF.</li>
+  </ul>
+  <div class="step-media">
+    <img src="media/step3.jpg" alt="ステップ3「英語の文章を作らせる」の説明場面">
+    <video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>Etsyに出品する</h2>
+  <ol>
+    <li>作った塗り絵を、1つのPDFファイルにまとめます（パソコンの標準機能で「PDFとして保存」を使う方法があります）</li>
+    <li>Etsyでショップを開き、出品（リスティング）の作成を始めます</li>
+    <li>商品の種類で「デジタルアイテム」を選びます</li>
+    <li>サムネイル画像と、PDFファイルをアップロードします</li>
+    <li>商品名・説明文・タグは、ステップ3の下書きを貼ってから調整します</li>
+    <li>出品のときは、AIを使ったことを開示する選択をします（下の「注意点」参照）</li>
+    <li>価格と内容を確認して、公開します</li>
+  </ol>
+  <h3>出品前のチェックリスト</h3>
+  <div class="check">
+    <ul style="margin:0 0 0 1.2em;">
+      <li>線が太く、白黒の線画になっている</li>
+      <li>12枚のセットがそろっている（PDFにまとめた）</li>
+      <li>印刷したときに、線がつぶれないか確認した</li>
+      <li>キャラクターやブランドなど、他人の権利に触れる絵が入っていない</li>
+      <li>英語の商品名・説明文・タグ13個を入れた</li>
+      <li>AI使用の開示を選んだ</li>
+      <li>サムネイルで、塗り絵の雰囲気が伝わる</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step4.jpg" alt="ステップ4「Etsyに出品する」の説明場面">
+    <video controls playsinline preload="none" poster="media/step4.jpg" src="media/step4.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>寝る前に任せる自動化の手順</h2>
+  <p>寝る前に、下のプロンプトを送って、まとめて任せる形です。</p>
+  <h3>プロンプト3（寝る前に任せる用）</h3>
+  <pre id="prompt-3">次の作業を、まとめてお願いします。
+① テーマ〔竹林の小径〕で、塗り絵しおりを4枚作ってください
+② できたら、英語の商品名と説明文の下書きも作ってください
+③ 分からないところは、勝手に決めず、質問の形で残しておいてください</pre>
+  <button class="btn" type="button" data-copy="prompt-3" data-status="st3">プロンプト3をコピー</button>
+  <p class="status" id="st3" role="status" aria-live="polite"></p>
+  <ul>
+    <li>使っているプランや機能によって、できる範囲は変わります</li>
+    <li>朝起きたら、できあがりを自分の目で確認して、気になるところは直しを頼んでから、出品に進んでください<br>（自動で作っただけの出品は禁止です。下の「注意点」参照）</li>
+  </ul>
+  <div class="step-media">
+    <img src="media/step5.jpg" alt="ステップ5「寝る前に任せる」の説明場面">
+    <video controls playsinline preload="none" poster="media/step5.jpg" src="media/step5.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>手数料がかかります</strong>：Etsyは出品料（1件0.20ドル）や、売れたときの取引手数料（6.5%）などがかかります。<br>出品にはアカウント登録も必要です。<br>最新の金額は、Etsy公式の手数料のページで確認してください</li>
+      <li><strong>AI使用の開示が必要です</strong>：Etsyでは、AIを使って作った商品は、出品時にAI使用の開示を選び、説明文にも明記する決まりです。<br>人の関与なしに自動で作っただけの出品は禁止されています。<br>必ず自分の目で確認と調整をしてから出品してください<br>（決まりは変わることがあるので、出品前にEtsy公式のルールを確認してください）</li>
+      <li><strong>著作権・商標に触れる絵は出品しない</strong>：実在のキャラクター、ブランドのロゴ、有名人の似顔絵などを連想させる絵は出品できません。他人のデザインの真似もしないでください</li>
+      <li><strong>作った画像の商用利用は、ChatGPTの利用規約の範囲で</strong>お願いします</li>
+      <li>動画で紹介した金額は、海外で売れている商品の実例をもとにした目安です。<br>売れるかどうかは、商品と時期によります。無理のない範囲で、小さく始めてください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-bookmark";
+  var CONFIRMS = ["売れている型のテーマとセット内容がメモできている", "塗り絵が12枚分できている", "英語の商品名と説明文とタグが作れている", "Etsyに出品できている", "寝る前に出す指示の形が分かっている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  /* 各ステップの中身（見出し以外）を .step-body に包む */
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  /* 進み具合の表示を、最初のステップの直前に置く */
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  /* 完了表示を、最後のステップの直後に置く */
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  /* 各ステップの最後に、確認の一言とチェックボタンを置く */
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
