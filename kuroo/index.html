@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜Claude Codeで作る顔出しなしYouTube動画 ― 作り方と頼み文・スキル</title>
+<meta name="description" content="Claude Codeに頼んで、顔出しなしのYouTube動画を作る手順。そのまま使える頼み文2本と、作り方の手順書ファイル（SKILL.md）つき。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+
+<style>
+/* ステップチェック式ゲート（2026-12-01追加：進行の仕組みのみ。本文の変更なし） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <h1>Claude Codeで作る<br>顔出しなしYouTube動画</h1>
+  <p>動画で紹介した作り方を、そのまま真似できる形にまとめました。<br>頼み文とスキル（SKILL.md）は、コピーしてそのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>Claude Codeを使えるように準備する</li>
+      <li>スキル（作り方の手順書ファイル）を用意する</li>
+      <li>伸びるネタを決める</li>
+      <li>頼み文を送って、動画を作らせる</li>
+      <li>確認して、YouTubeに投稿する</li>
+    </ol>
+  </div>
+  <div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+  <p>顔を出す必要はありません。</p>
+  <p>声も、自分の声を使う必要はありません<br>（AIに作らせる形です）。</p>
+  <p>ただし、できた動画は<br>必ず自分の目で確認してから投稿してください。</p>
+  <p>この資料は作り方の手順であり、<br>再生回数や収益を保証するものではありません。</p>
+  <p class="dl"><a href="downloads/顔出しなしYouTube動画-作り方と頼み文・スキル.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2>まずはまとめ動画で全体を見る</h2>
+  <p>この特典全体の「まとめ」の動画です。<br>全体の流れを、パソコンが苦手な人向けに、1つずつ説明しています。</p>
+  <p>読み上げに合わせた字幕が付いているので、<br>流しながら本文を読むこともできます。</p>
+  <p>まず動画でイメージをつかんでから、<br>下の手順に進むのがおすすめです。</p>
+  <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+
+<section>
+  <h2>動画の台本（全文）</h2>
+  <p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+  <h3>全体の流れ</h3>
+  <p>顔出しなしのYouTube動画って、自分で撮影しなくても作れます。</p>
+  <p>作るのは、AIのClaude Code。台本も、映像も、サムネイルも、まとめて作ってもらう方法です。</p>
+  <p>パソコンが苦手でも大丈夫。この動画で、手順を1つずつ説明します。</p>
+  <p>やることは5つ。準備する。スキルを用意する。ネタを決める。作らせる。投稿する。順番に説明します。</p>
+  <h3>使うもの（パソコンとClaude CodeとYouTube）</h3>
+  <p>使うものは、大きく3つです。</p>
+  <p>1つ目は、パソコン。動画の材料も、できた動画も、パソコンの中で扱います。</p>
+  <p>2つ目は、Claude Code。パソコンの中で、文字の指示に沿って作業してくれる、AIの道具です。</p>
+  <p>3つ目は、YouTubeのチャンネル。できた動画を出す場所です。</p>
+  <p>あとで出てくる言葉も、先に説明します。プロンプトは、AIへのお願い文。スキルは、作り方の手順書ファイルのことです。</p>
+  <h3>ステップ1　準備するもの</h3>
+  <p>ステップ1は、Claude Codeを使えるように、準備することです。</p>
+  <p>必要なのは、Claudeの有料プランです。Claude Codeは、有料プランに入っていると使えます。</p>
+  <p>料金とプランの内容は、変わることがあります。Claudeの公式サイトで、最新の内容を確認してください。</p>
+  <p>プランに入ったら、公式の案内に沿って、Claude Codeをパソコンに入れます。</p>
+  <p>あわせて、動画づくり用のフォルダを、パソコンの中に1つ作っておきます。材料と完成品は、ここにまとめます。</p>
+  <h3>ステップ1　Claude Codeを開く</h3>
+  <p>Claude Codeは、ターミナルという画面で使います。</p>
+  <p>ターミナルは、文字で指示を出すための画面です。ボタンではなく、文章を打って頼みます。</p>
+  <p>さきほどのフォルダの中でターミナルを開いて、Claude Codeを起動します。</p>
+  <p>起動したら、画面に文字が打てる状態になります。ここに、このあと説明する頼み文を貼ります。</p>
+  <h3>ステップ2　スキルとは</h3>
+  <p>ステップ2は、スキルを用意することです。</p>
+  <p>スキルは、Claude Codeへの、作り方の手順書です。ファイルの名前は、SKILL.mdといいます。</p>
+  <p>手順書には、事実の確認のしかた、台本の組み立て方、映像とサムネイルの作り方を書いておきます。</p>
+  <p>スキルを用意しておくと、作るたびに長い説明をしなくても、同じ手順で作ってもらえます。</p>
+  <h3>ステップ2　スキルの置き方</h3>
+  <p>スキルの置き場所は、ステップ1で作った、動画づくり用のフォルダの中です。</p>
+  <p>フォルダの中に、.claude、skills、make-videoという順番で、フォルダを3つ重ねて作ります。</p>
+  <p>一番奥のフォルダに、このページのSKILL.mdをコピーして、保存します。</p>
+  <p>これで、Claude Codeが、動画づくりの手順書を読める状態になりました。</p>
+  <h3>ステップ3　伸びるネタの探し方</h3>
+  <p>ステップ3は、作る動画のネタを決めることです。</p>
+  <p>まず、作りたいジャンルを1つ決めます。地理、歴史、動物など、何でも大丈夫です。</p>
+  <p>次に、そのジャンルの動画を見て回ります。見るポイントは、そのチャンネルの普段の再生回数です。</p>
+  <p>普段より大きく伸びている動画があったら、タイトルの付け方とテーマをメモします。それが、伸びるネタのヒントです。</p>
+  <p>最後に、自分の動画のタイトルを1つ決めます。人間が決めるのは、ここが大事なところです。</p>
+  <h3>ステップ3　頼み文でネタ出し</h3>
+  <p>ネタが思いつかないときは、Claude Codeに相談もできます。</p>
+  <p>このページの頼み文2をコピーして、ジャンルの部分を置き換えて送ります。</p>
+  <p>すると、ネタの候補と、想定タイトル、なぜ伸びそうかが返ってきます。</p>
+  <p>候補の中から1つ選んで、タイトルを決めてください。決めるのは、人間の仕事です。</p>
+  <h3>ステップ4　頼み文を送る</h3>
+  <p>ステップ4は、頼み文を送って、動画を作らせることです。</p>
+  <p>Claude Codeの画面に、このページの頼み文1を貼ります。</p>
+  <p>タイトルの部分は、ステップ3で決めた、自分のタイトルに置き換えてください。</p>
+  <p>送ったら、あとは待つだけです。途中で確認を求められたら、内容を見て答えてください。</p>
+  <h3>ステップ4　作っている間に起きること</h3>
+  <p>作っている間、Claude Codeは、順番に作業を進めます。</p>
+  <p>まず、タイトルに出てくる名前や日付、数字を調べて、出典をメモします。</p>
+  <p>次に、台本を作ります。構成は、つかみ、なぜ、答え、まとめの流れです。</p>
+  <p>それから、場面ごとにアニメーションで映像を作り、サムネイルを3案作ります。</p>
+  <p>最後に、動画ファイルに書き出します。進み具合は、画面に表示されるので、終わるまで待ちます。</p>
+  <p>気になるところがあれば、直してほしい場所を一言伝えて、作り直してもらうこともできます。</p>
+  <h3>ステップ5　投稿前の確認</h3>
+  <p>ステップ5は、確認して、YouTubeに投稿することです。</p>
+  <p>まず、できた動画を、最初から最後まで見ます。</p>
+  <p>名前、日付、数字が合っているかも確認します。AIは、事実を間違えることがあります。</p>
+  <p>他人の動画や音楽、画像を、そのまま使っていないかも見ます。</p>
+  <p>サムネイルは、3案の中から、内容が一目で分かるものを選びます。</p>
+  <h3>ステップ5　YouTubeに投稿する</h3>
+  <p>投稿は、YouTube Studioという、管理画面から行います。</p>
+  <p>動画ファイルを送って、タイトルと説明文を入れます。</p>
+  <p>説明文の下書きは、Claude Codeに作ってもらうこともできます。</p>
+  <p>サムネイルを選んで、公開の設定を確認したら、公開します。</p>
+  <h3>注意点（事実と権利とルール）</h3>
+  <p>最後に、注意点が3つあります。</p>
+  <p>1つ目、事実の確認です。AIが作った内容は、そのまま信じないでください。</p>
+  <p>確認できない名前や数字が入っていたら、<br>直してもらうか、その部分は使わないでください。</p>
+  <p>2つ目、他人の権利です。他人の動画、音楽、画像、キャラクターを、そのまま使うことはできません。</p>
+  <p>3つ目、YouTubeのルールです。AIで作った動画の扱いは、ルールが変わることがあります。</p>
+  <p>最新の公式ルールを確認してから、投稿してください。</p>
+  <p>再生回数や収益は、保証されません。伸びるかどうかは、動画と時期によります。無理のない範囲で、小さく始めてください。</p>
+  <h3>締め</h3>
+  <p>頼み文とスキルは、このページに全部置いてあります。</p>
+  <p>コピーして、そのまま使えます。</p>
+  <p>これからも作り方を出していくので、マーシーをフォローしてね。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>準備する（Claude Codeを使えるようにする）</h2>
+  <p>Claude Code（クロードコード）は、<br>パソコンの中で、文字の指示に沿って作業してくれるAIの道具です。</p>
+  <p>まず、使える状態にするところから始めます。</p>
+  <h3>準備の手順</h3>
+  <ol>
+    <li>Claudeの有料プランに入ります<br>（Claude Codeは、有料プランに入っていると使えます。<br>料金とプランの内容は変わることがあるので、公式サイトで最新の内容を確認してください）</li>
+    <li>公式の案内に沿って、Claude Codeをパソコンに入れます</li>
+    <li>動画づくり用のフォルダを、パソコンの中に1つ作ります<br>（材料と完成品は、ここにまとめます）</li>
+    <li>そのフォルダの中でターミナルを開いて、Claude Codeを起動します</li>
+  </ol>
+  <h3>言葉の説明</h3>
+  <ul>
+    <li><strong>ターミナル</strong>：文字で指示を出すための画面です。ボタンではなく、文章を打って頼みます</li>
+    <li><strong>プロンプト（頼み文）</strong>：AIへのお願い文のことです</li>
+  </ul>
+  <p>起動すると、文字が打てる状態になります。<br>ここに、このあと出てくる頼み文を貼ります。</p>
+  <div class="step-media">
+    <img src="media/step1.jpg" alt="ステップ1「準備するもの」の説明場面">
+    <video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>スキル（SKILL.md）を用意する</h2>
+  <p>スキルは、Claude Codeへの<br>「作り方の手順書」です。</p>
+  <p>用意しておくと、作るたびに長い説明をしなくても、<br>同じ手順で作ってもらえます。</p>
+  <h3>置き場所</h3>
+  <p>ステップ1で作ったフォルダの中に、<br>フォルダを3つ重ねて作り、一番奥に保存します。</p>
+  <pre>動画づくり用フォルダ
+└ .claude
+  └ skills
+    └ make-video
+      └ SKILL.md   ← ここに保存</pre>
+  <h3>SKILL.md の中身</h3>
+  <p>下の文をコピーして、<br>「SKILL.md」という名前で保存してください。</p>
+  <pre id="skill-md">---
+name: make-video
+description: タイトルを1つ渡すだけで、顔出しなしYouTube動画の台本・アニメーション・サムネイルを作る手順書
+---
+
+# 顔出しなし動画づくり（make-video）
+
+タイトルを受け取ったら、次の順番で進めてください。
+
+## 1. 事実の確認
+- タイトルに出てくる名前・日付・数字を調べ、出典をメモする
+- 確認できない事実は使わない。分からないことは「未確認」と報告する
+
+## 2. 台本（シナリオ）
+- 構成は「つかみ → なぜ？ → 答え → まとめ」の流れ
+- 1文を短く、話し言葉で書く
+
+## 3. 映像（アニメーション）
+- 顔出しなし。図・文字・簡単なキャラクターのアニメーションで場面を作る
+- 場面ごとに分けて作る
+
+## 4. サムネイル
+- 3案作る
+- 大きな文字と、内容が一目で分かる絵にする
+
+## 5. 仕上げ
+- 動画ファイル（mp4）に書き出す
+- 投稿用のタイトル案と説明文の下書きも用意する
+- 最後に、確認した事実の出典リストを添える</pre>
+  <button class="btn" type="button" data-copy="skill-md" data-status="st-skill">SKILL.mdをコピー</button>
+  <p class="status" id="st-skill" role="status" aria-live="polite"></p>
+  <p class="dl"><a href="downloads/SKILL.md" download>SKILL.mdをそのまま保存する</a></p>
+  <div class="step-media">
+    <img src="media/step2.jpg" alt="ステップ2「スキルとは」の説明場面">
+    <video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>ネタを決める</h2>
+  <p>作る動画のタイトルを、1つ決めます。</p>
+  <p>ここは、人間が決める大事なところです。</p>
+  <h3>伸びるネタの探し方</h3>
+  <ol>
+    <li>作りたいジャンルを1つ決めます（地理、歴史、動物など）</li>
+    <li>そのジャンルの動画を見て回ります<br>（見るポイントは、そのチャンネルの「普段の再生回数」です）</li>
+    <li>普段より大きく伸びている動画があったら、<br>タイトルの付け方とテーマをメモします</li>
+    <li>自分の動画のタイトルを1つ決めます</li>
+  </ol>
+  <h3>ネタが思いつかないときは（頼み文2）</h3>
+  <p>Claude Codeに相談もできます。<br>下の文をコピーして、〔ジャンル〕を置き換えて送ってください。</p>
+  <pre id="prompt-2">〔地理〕のジャンルで、YouTube動画のネタを3つ提案してください。
+・そのジャンルで、普段より伸びている動画の傾向を調べてから提案する
+・各ネタに、想定タイトルと「なぜ伸びそうか」を書く
+・名前・日付・数字などの事実は、出典つきで書く
+・顔出しなしで作れるネタにする</pre>
+  <button class="btn" type="button" data-copy="prompt-2" data-status="st2">頼み文2をコピー</button>
+  <p class="status" id="st2" role="status" aria-live="polite"></p>
+  <p>候補の中から1つ選んで、タイトルを決めてください。<br>決めるのは、人間の仕事です。</p>
+  <div class="step-media">
+    <img src="media/step3.jpg" alt="ステップ3「伸びるネタの探し方」の説明場面">
+    <video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>頼み文を送って、動画を作らせる</h2>
+  <p>Claude Codeの画面に、下の頼み文1を貼ります。</p>
+  <p>タイトルは、ステップ3で決めた<br>自分のタイトルに置き換えてください。</p>
+  <h3>頼み文1（動画づくり用）</h3>
+  <pre id="prompt-1">顔出しなしのYouTube動画を1本作ってください。
+タイトルは〔タイタニックはなぜ沈んだのか〕です。
+
+お願いする順番は、こちらです。
+1. タイトルに出てくる名前・日付・数字を調べて、出典をメモする
+2. 台本を作る（構成は「つかみ → なぜ？ → 答え → まとめ」）
+3. 場面ごとに、アニメーションで映像を作る（顔出しなし。図・文字・簡単なキャラクターで表現する）
+4. サムネイルを3案作る
+5. 動画ファイル（mp4）に書き出す
+
+名前・日付・数字などの事実は、出典を確認してから使ってください。
+確認できない事実は、勝手に作らず「未確認」と教えてください。</pre>
+  <button class="btn" type="button" data-copy="prompt-1" data-status="st1">頼み文1をコピー</button>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <h3>作っている間に起きること</h3>
+  <ol>
+    <li>事実の確認（名前・日付・数字を調べて、出典をメモ）</li>
+    <li>台本づくり（つかみ → なぜ？ → 答え → まとめ）</li>
+    <li>場面ごとのアニメーションと、サムネイル3案</li>
+    <li>動画ファイルへの書き出し</li>
+  </ol>
+  <ul>
+    <li>進み具合は画面に表示されます。終わるまで待ってください</li>
+    <li>途中で確認を求められたら、内容を見て答えてください</li>
+    <li>気になるところがあれば、直してほしい場所を一言伝えて、作り直してもらうこともできます</li>
+  </ul>
+  <div class="step-media">
+    <img src="media/step4.jpg" alt="ステップ4「頼み文を送る」の説明場面">
+    <video controls playsinline preload="none" poster="media/step4.jpg" src="media/step4.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>確認して、YouTubeに投稿する</h2>
+  <p>できた動画は、必ず自分の目で確認してから投稿します。</p>
+  <h3>投稿前のチェックリスト</h3>
+  <div class="check">
+    <ul style="margin:0 0 0 1.2em;">
+      <li>動画を、最初から最後まで見た</li>
+      <li>名前・日付・数字が合っているか確認した</li>
+      <li>他人の動画・音楽・画像を、そのまま使っていない</li>
+      <li>サムネイルは3案の中から、内容が一目で分かるものを選んだ</li>
+      <li>タイトルと説明文を用意した</li>
+    </ul>
+  </div>
+  <h3>投稿の流れ</h3>
+  <ol>
+    <li>YouTube Studio（動画の管理画面）を開きます</li>
+    <li>動画ファイルをアップロードします</li>
+    <li>タイトルと説明文を入れます<br>（説明文の下書きは、Claude Codeに作ってもらうこともできます）</li>
+    <li>サムネイルを選びます</li>
+    <li>公開の設定を確認して、公開します</li>
+  </ol>
+  <div class="step-media">
+    <img src="media/step5.jpg" alt="ステップ5「投稿前の確認」の説明場面">
+    <video controls playsinline preload="none" poster="media/step5.jpg" src="media/step5.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>事実は必ず自分で確認する</strong>：AIが作った内容は、そのまま信じないでください。<br>確認できない名前や数字が入っていたら、直してもらうか、その部分は使わないでください</li>
+      <li><strong>他人の権利に触れない</strong>：他人の動画、音楽、画像、キャラクターを、そのまま使うことはできません</li>
+      <li><strong>YouTubeのルールを確認する</strong>：AIで作った動画の扱いなど、ルールは変わることがあります。<br>最新の公式ルールを確認してから投稿してください</li>
+      <li><strong>再生回数・収益は保証されません</strong>：伸びるかどうかは、動画と時期によります。無理のない範囲で、小さく始めてください</li>
+      <li><strong>料金について</strong>：Claude Codeは有料プランが必要です。最新の料金は公式サイトで確認してください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。Claude Codeに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-kuroo";
+  var CONFIRMS = ["Claude Codeが使える状態になっている", "SKILL.mdが置けている", "作る動画のタイトルが1つ決まっている", "動画ファイルとサムネイル3案ができている", "確認が終わって、YouTubeに投稿できている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  /* 各ステップの中身（見出し以外）を .step-body に包む */
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  /* 進み具合の表示を、最初のステップの直前に置く */
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  /* 完了表示を、最後のステップの直後に置く */
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  /* 各ステップの最後に、確認の一言とチェックボタンを置く */
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
