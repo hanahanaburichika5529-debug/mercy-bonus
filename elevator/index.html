@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜AIで作る3Dアニメ解説動画 ― エレベーター思考実験の作り方</title>
+<meta name="description" content="エレベーター思考実験の動画の作り方。題材の決め方、台本の型、3Dアニメの頼み方、声の付け方、組み立てと投稿、Muse招待コードN3C918の入力案内。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; text-align:center; }
+  .step-media img{ max-width:100%; max-height:560px; width:auto; height:auto; display:block; margin:0 auto; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:left; margin:8px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  .code-big{ text-align:center; font-size:34px; font-weight:900; letter-spacing:.18em; background:#2e2622; color:#fdf3ec; border-radius:14px; padding:18px 10px; margin:14px 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+<style>
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <h1>AIで作る3Dアニメ解説動画<br>エレベーター思考実験の作り方</h1>
+  <p>動画で紹介した作り方を、そのまま真似できる形にまとめました。<br>台本と場面の頼み文は、コピーしてそのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>題材を決める</li>
+      <li>台本を作る</li>
+      <li>3Dアニメを作る</li>
+      <li>声を付ける</li>
+      <li>組み立てて投稿する</li>
+      <li>Muse招待コードの入力案内</li>
+    </ol>
+  </div>
+  <div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+  <p>顔を出す必要はありません。</p>
+  <p>声も、自分の声を使う必要はありません<br>（AIの音声を使う形です）。</p>
+  <p>ただし、できた動画は<br>必ず自分の目で確認してから投稿してください。</p>
+  <p>この資料は作り方の手順であり、<br>再生回数や収益を保証するものではありません。</p>
+  <div class="step-media">
+    <img src="media/cover.jpg" alt="エレベーター思考実験の動画の完成イメージ">
+    <p class="cap">この画像の読み方：今回作る動画の完成イメージです。夜のビルとガラスエレベーターが舞台で、「もしも」の問いを3Dアニメで確かめる形の動画です。</p>
+  </div>
+  <p class="dl"><a href="downloads/エレベーター動画の作り方.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2>まずはまとめ動画で全体を見る</h2>
+  <p>この特典全体の「まとめ」の動画です。<br>全体の流れを、パソコンが苦手な人向けに、1つずつ説明しています。</p>
+  <p>読み上げに合わせた字幕が付いているので、<br>流しながら本文を読むこともできます。</p>
+  <p>まず動画でイメージをつかんでから、<br>下の手順に進むのがおすすめです。</p>
+  <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+
+<section>
+  <h2>動画の台本（全文）</h2>
+  <p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+  <h3>この動画の作り方 まとめ</h3><p>この特典では、エレベーターの動画の作り方を、最初から最後まで説明します。</p><p>あの動画は、AIを使って作りました。題材を決めて、台本を作って、3Dアニメに声を付けて、組み立てる。その流れです。</p><p>パソコンが苦手でも大丈夫。手順を1つずつ説明します。</p><p>やることは6つ。最後に、Museの招待コードの入力案内もあります。順番に説明します。</p>
+  <h3>使うもの パソコンとMuse</h3><p>使うものは、大きく2つです。</p><p>1つ目は、パソコン。材料も、できた動画も、パソコンの中で扱います。</p><p>2つ目は、Muse。文章で頼むと、台本づくりや映像づくりを手伝ってくれる、AIです。</p><p>あとで出てくる言葉も、先に説明します。3Dアニメは、立体の絵が動く映像のこと。プロンプトは、AIへのお願い文のことです。</p>
+  <h3>ステップ1 題材を決める</h3><p>ステップ1は、題材を決めることです。</p><p>題材は、「もしも」で始まる問いから作ります。たとえば、落ちていくエレベーターの中でジャンプしたら助かるか、という問いです。</p><p>コツは、誰もが一度は考えたことがある問いにすること。そして、数字で確かめられる問いにすることです。</p><p>問いが1つ決まったら、それが今回の題材です。決めるのは、人間の仕事です。</p>
+  <h3>ステップ2 台本を作る</h3><p>ステップ2は、台本を作ることです。</p><p>構成の型は、4つです。問いを出す。数字で確かめる。極端な仮定で広げる。最後に落ちを付ける。</p><p>台本は、Museに下書きを作ってもらえます。このページに、頼み文を置いてあります。</p><p>文は短く、話し言葉で書きます。数字は、出典を確認できるものだけを使ってください。</p>
+  <h3>ステップ3 3Dアニメを作る</h3><p>ステップ3は、3Dアニメを作ることです。</p><p>作り方は、場面ごとに分けて頼むことです。場所、登場するもの、カメラの動き、の3つを書いて頼みます。</p><p>落ちる、跳ぶ、といった動きは、速さや高さの数字で指定すると、思い通りに近づきます。</p><p>このページに、場面ごとの頼み文の例を置いてあります。</p>
+  <h3>ステップ3 場面のつなぎ方</h3><p>場面がそろったら、つなぎ方を確認します。</p><p>場面の切り替わりは、台本の行が変わる場所に合わせます。声と映像がずれると、見ている人が置いていかれるからです。</p><p>人物や舞台の見た目は、全場面でそろえてください。途中で変わると、別の動画に見えてしまいます。</p>
+  <h3>ステップ4 声を付ける</h3><p>ステップ4は、声を付けることです。</p><p>声は、AIの音声を使います。自分の声で録らなくても作れます。</p><p>台本を1行ずつ音声にして、長さを測ります。場面の長さは、この声の長さに合わせて決めます。</p><p>速すぎると聞き取れません。少し速めくらいを目安に、生成する側で速度を調整してください。</p>
+  <h3>ステップ5 組み立てとテロップ</h3><p>ステップ5は、組み立てて投稿することです。</p><p>映像と声を重ねて、テロップを付けます。テロップは、読み上げの文を短く区切ったものです。</p><p>大事な数字は、大きく、色を変えて見せます。今回なら、時速120キロや60メートルです。</p><p>締めには、フォローの誘導と、特典の受け取り方を入れます。</p>
+  <h3>ステップ5 投稿前の確認</h3><p>投稿の前に、必ず最初から最後まで見ます。</p><p>数字が合っているか。声と映像がずれていないか。他人の動画や音楽を、そのまま使っていないか。この3つを見ます。</p><p>問題なければ、投稿します。表紙の画像も忘れずに付けてください。</p>
+  <h3>ステップ6 招待コードとは</h3><p>ステップ6は、Museの招待コードの入力案内です。</p><p>招待コードは、Museを使い始めるときに入力する、招待のためのコードです。マーシーのコードは、N3C918です。</p><p>入力する場所は、時期や画面によって変わることがあります。断定はできません。</p>
+  <h3>ステップ6 コードの入力のしかた</h3><p>入力のしかたは、3つです。</p><p>まず、Museの公式サイトで、使い始める手続きを進めます。</p><p>手続きの途中で、招待コードの入力欄が表示されたら、そこに、N3C918と入力します。</p><p>入力欄が表示されなければ、無理に入れる場所を探さなくて大丈夫です。そのまま手続きを進めてください。</p>
+  <h3>注意点と締め</h3><p>最後に、注意点です。AIが作った数字や内容は、そのまま信じないでください。</p><p>再生回数や収益は、保証されません。無理のない範囲で、小さく始めてください。</p><p>頼み文は、このページに全部置いてあります。コピーして、そのまま使えます。</p><p>これからも作り方を出していくので、マーシーをフォローしてね。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>題材を決める</h2>
+  <p>題材は、「もしも」で始まる問いから作ります。</p>
+  <p>今回の問いは、こちらです。</p>
+  <p>「落ちていくエレベーターの中で<br>床につく直前にジャンプしたら、助かるか」</p>
+  <h3>問いの作り方</h3>
+  <ol>
+    <li>誰もが一度は考えたことがある<br>「もしも」の問いを1つ書きます</li>
+    <li>その問いが、速さや高さなどの<br>数字で確かめられるかを見ます</li>
+    <li>数字で確かめられる問いを、<br>今回の題材に決めます</li>
+  </ol>
+  <p>決めるのは、人間の仕事です。<br>AIに候補を出してもらうことはできますが、<br>最後の1つは自分で選んでください。</p>
+  <div class="step-media">
+    <img src="media/step1.jpg" alt="夜のビルとガラスエレベーターを遠くから見た、本編の場面">
+    <p class="cap">この画像の読み方：本編の最初の場面です。夜のビルの外側にあるガラスエレベーターに、人物が1人乗っています。題材の問い（落ちたらどうなるか）が、この舞台で出されます。</p>
+    <video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>台本を作る</h2>
+  <p>台本の構成は、4つの型で作ります。</p>
+  <ol>
+    <li>問いを出す</li>
+    <li>数字で確かめる</li>
+    <li>極端な仮定で広げる</li>
+    <li>落ちを付ける</li>
+  </ol>
+  <p>今回の本編では、<br>「20階から落ちると時速約120キロ」<br>「ジャンプで打ち消せるのは時速約10キロだけ」<br>という数字で、問いを確かめています。</p>
+  <h3>台本の頼み文</h3>
+  <p>下の文をコピーして、<br>〔 〕の部分を自分の題材に置き換えて、<br>Muse（文章で頼めるAI）に送ってください。</p>
+  <pre id="prompt-script">思考実験の動画の台本を作ってください。
+題材の問いは〔落ちていくエレベーターの中で、床につく直前にジャンプしたら助かるか〕です。
+
+構成は、次の4つの順番でお願いします。
+1. 問いを出す（最初の3秒で「もしも」の問いを見せる）
+2. 数字で確かめる（速さや高さなど、出典を確認できる数字で検証する）
+3. 極端な仮定で広げる（ありえない能力を仮定して、話を大きくする）
+4. 落ちを付ける（最後に、日常に戻るオチで締める）
+
+・文は短く、友達に話すような話し言葉で書く
+・1行は、読み上げで1息で読める長さにする
+・数字は、出典を確認できるものだけを使う。確認できない数字は使わない
+・収益や実績をうたう表現は入れない</pre>
+  <button class="btn" type="button" data-copy="prompt-script" data-status="st-script">台本の頼み文をコピー</button>
+  <p class="status" id="st-script" role="status" aria-live="polite"></p>
+  <p>文は短く、話し言葉で書きます。<br>数字は、出典を確認できるものだけを<br>使ってください。</p>
+  <div class="step-media">
+    <img src="media/step2.jpg" alt="オフィスのデスクとパソコンを映した、本編の場面">
+    <p class="cap">この画像の読み方：本編の落ちの場面の舞台、オフィスのデスクです。台本の最後は、こうした日常の場面に戻る形で締めます。台本を作る時も、パソコンの前で文を1行ずつ並べる作業になります。</p>
+    <video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>3Dアニメを作る</h2>
+  <p>3Dアニメ（立体の絵が動く映像）は、<br>場面ごとに分けて頼みます。</p>
+  <p>1つの場面で書くのは、3つです。</p>
+  <ul>
+    <li><strong>場所</strong>：どこで起きる場面か</li>
+    <li><strong>登場するもの</strong>：何が映るか</li>
+    <li><strong>カメラの動き</strong>：寄るのか、引くのか</li>
+  </ul>
+  <p>落ちる・跳ぶといった動きは、<br>速さや高さの数字で指定すると、<br>思い通りに近づきます。</p>
+  <h3>場面の頼み文の例</h3>
+  <pre id="prompt-scene">3Dアニメの場面を1つ作ってください。
+場面：〔夜のオフィスビルの外付けガラスエレベーター。中にスーツ姿の人物が1人立っている〕
+カメラ：〔建物全体が見える引きの画から、エレベーターへゆっくり寄る〕
+動き：〔エレベーターが下へ加速しながら落ちる。速さは数字の指定どおりに〕
+
+・縦向き（1080×1920）で作る
+・人物と舞台の見た目は、他の場面とそろえる
+・画面の中に、読める文字（看板やロゴなど）は入れない</pre>
+  <button class="btn" type="button" data-copy="prompt-scene" data-status="st-scene">場面の頼み文をコピー</button>
+  <p class="status" id="st-scene" role="status" aria-live="polite"></p>
+  <h3>場面のつなぎ方</h3>
+  <ul>
+    <li>場面の切り替わりは、台本の行が変わる場所に合わせます</li>
+    <li>人物や舞台の見た目は、全場面でそろえます</li>
+  </ul>
+  <div class="step-media">
+    <img src="media/step3.jpg" alt="ガラスエレベーターの中の人物を近くで映した、本編の場面">
+    <p class="cap">この画像の読み方：エレベーターの中の人物に寄った場面です。場面ごとに「場所・登場するもの・カメラの動き」を分けて頼むと、このように寄りの画も作れます。</p>
+    <img src="media/step3b.jpg" alt="エレベーターの装置に寄った、本編の場面" style="margin-top:10px;">
+    <p class="cap">この画像の読み方：エレベーターの脇の装置に寄った場面です。説明したい物がある場面では、その物にカメラを寄せると伝わりやすくなります。</p>
+    <video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>声を付ける</h2>
+  <p>声は、AIの音声を使います。<br>自分の声で録らなくても作れます。</p>
+  <h3>声の付け方</h3>
+  <ol>
+    <li>台本を1行ずつ、AIの音声で読み上げます</li>
+    <li>1行ごとの音声の長さを測ります</li>
+    <li>場面の長さを、声の長さに合わせて決めます</li>
+    <li>速さは、聞き取れる範囲で<br>少し速めくらいに調整します</li>
+  </ol>
+  <p>声と映像の長さをそろえることが、<br>見ていて疲れない動画のコツです。</p>
+  <div class="step-media">
+    <img src="media/step4.jpg" alt="エレベーターの中で正面を向いて立つ人物の、本編の場面">
+    <p class="cap">この画像の読み方：エレベーターの中で立つ人物の場面です。この映像の上に、台本の読み上げ音声を1行ずつ重ねていきます。声が先、映像の長さは後から合わせます。</p>
+    <video controls playsinline preload="none" poster="media/step4.jpg" src="media/step4.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>組み立てて投稿する</h2>
+  <p>映像と声を重ねて、<br>テロップ（画面に出す短い文字）を付けます。</p>
+  <h3>組み立ての手順</h3>
+  <ol>
+    <li>場面の映像を、台本の順番に並べます</li>
+    <li>声を重ねて、ずれがないか聞きます</li>
+    <li>テロップを付けます<br>（読み上げの文を、短く区切ったものです）</li>
+    <li>大事な数字は、大きく、色を変えて見せます<br>（今回なら「時速120キロ」「60メートル」です）</li>
+    <li>締めに、フォローの誘導と<br>特典の受け取り方を入れます</li>
+  </ol>
+  <h3>投稿前のチェックリスト</h3>
+  <div class="check">
+    <ul style="margin:0 0 0 1.2em;">
+      <li>動画を、最初から最後まで見た</li>
+      <li>数字が合っているか確認した</li>
+      <li>声と映像がずれていない</li>
+      <li>他人の動画・音楽・画像を、そのまま使っていない</li>
+      <li>表紙の画像を用意した</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step5.jpg" alt="窓明かりのあるビル全体を映した、本編の場面">
+    <p class="cap">この画像の読み方：ビル全体を引いて見せた場面です。組み立てでは、こうした引きの場面と寄りの場面を台本の順番に並べ、声とテロップを重ねて1本にします。</p>
+    <video controls playsinline preload="none" poster="media/step5.jpg" src="media/step5.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">06</span>Muse招待コードの入力案内</h2>
+  <p>招待コードは、Museを使い始めるときに<br>入力する、招待のためのコードです。</p>
+  <p>マーシーの招待コードは、こちらです。</p>
+  <div class="code-big">N3C918</div>
+  <button class="btn" type="button" id="copy-code">招待コードをコピー</button>
+  <p class="status" id="st-code" role="status" aria-live="polite"></p>
+  <h3>入力のしかた</h3>
+  <ol>
+    <li>Museの公式サイトで、<br>使い始める手続きを進めます</li>
+    <li>手続きの途中で、<br>招待コードの入力欄が表示されたら、<br>そこに「N3C918」と入力します</li>
+    <li>入力できたら、そのまま手続きを進めます</li>
+  </ol>
+  <div class="warn">
+    <p style="margin:0;">入力欄が表示される場所やタイミングは、<br>時期や画面によって変わることがあります。</p>
+    <p>入力欄が表示されなければ、<br>無理に入れる場所を探さなくて大丈夫です。<br>そのまま手続きを進めてください。</p>
+  </div>
+  <div class="step-media">
+    <img src="media/step6.jpg" alt="夜のビルのガラスエレベーターを映した、本編の場面">
+    <p class="cap">この画像の読み方：本編の締めに近い場面です。ここまで作り方が分かったら、あとはMuseを使い始めるだけです。招待コードの入力は、使い始める手続きの途中で行います。</p>
+    <video controls playsinline preload="none" poster="media/step6.jpg" src="media/step6.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は本編の場面です）</p>
+  </div>
+</section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>数字は必ず自分で確認する</strong>：AIが作った内容は、そのまま信じないでください。<br>確認できない数字が入っていたら、直してもらうか、その部分は使わないでください</li>
+      <li><strong>他人の権利に触れない</strong>：他人の動画、音楽、画像、キャラクターを、そのまま使うことはできません</li>
+      <li><strong>投稿先のルールを確認する</strong>：AIで作った動画の扱いなど、ルールは変わることがあります。<br>最新の公式ルールを確認してから投稿してください</li>
+      <li><strong>再生回数・収益は保証されません</strong>：伸びるかどうかは、動画と時期によります。無理のない範囲で、小さく始めてください</li>
+      <li><strong>料金について</strong>：Museの料金とプランの内容は変わることがあります。公式サイトで最新の内容を確認してください</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。Museに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+document.getElementById("copy-code").addEventListener("click", function(){
+  var st = document.getElementById("st-code");
+  function done(){ st.textContent = "コピーしました。入力欄が表示されたら、貼って使ってください。"; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("N3C918").then(done).catch(function(){ st.textContent = "コピーできませんでした。コードは N3C918 です。"; });
+  } else { st.textContent = "コードは N3C918 です。"; }
+});
+</script>
+<script>
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-elevator";
+  var CONFIRMS = ["「もしも」の問いが1つ決まっている", "台本が4つの型の順番で書けている", "場面ごとの映像がそろっている", "台本1行ずつの音声ができている", "組み立てと確認が終わって、投稿できている", "招待コードの入力案内を読み終わっている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
