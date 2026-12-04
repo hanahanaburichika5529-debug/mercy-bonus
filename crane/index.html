@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マーシー式 この動画の作り方（クレーンゲーム解説編）</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f6f3ec; color: #26221c; line-height: 1.9; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
+  .brand { background: #b3541e; color: #fff; text-align: center; font-weight: bold;
+           font-size: 30px; letter-spacing: .2em; padding: 14px 8px; border-radius: 12px; }
+  h1 { font-size: 24px; text-align: center; margin: 18px 0 4px; }
+  .sub { text-align: center; color: #6b6257; margin: 0 0 20px; }
+  video { width: 100%; border-radius: 12px; background: #000; }
+  .step { background: #fff; border-radius: 14px; padding: 18px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .step.locked { opacity: .45; }
+  .step.locked video, .step.locked .check { pointer-events: none; }
+  .step h2 { font-size: 20px; margin: 0 0 10px; }
+  .badge { background: #b3541e; color: #fff; border-radius: 8px; padding: 2px 10px; font-size: 14px; margin-right: 6px; }
+  .stepimg { width: 100%; border-radius: 10px; }
+  .confirm { background: #fdf3e3; border-radius: 8px; padding: 8px 12px; }
+  .check { display: block; margin-top: 10px; font-weight: bold; }
+  .avatar { width: 180px; border-radius: 12px; display: block; margin: 10px auto; }
+  .script { background: #fff; border-radius: 14px; padding: 18px; margin: 18px 0; }
+  details summary { font-weight: bold; cursor: pointer; }
+  .note { color: #6b6257; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">マーシー式</div>
+  <h1>この動画の作り方（クレーンゲーム解説編）</h1>
+  <p class="sub">クレーンゲームの「隠し設定」を解説した動画が、どうやって作られたのかを順番に説明します</p>
+  <img class="avatar" src="img/avatar-front.jpg" alt="作業中のマーシー">
+  <video controls preload="metadata" playsinline poster="poster.jpg" src="explainer.mp4"></video>
+  <p class="note">まず上の動画で、全体の流れをつかんでください。そのあと、下のステップを1つずつ進めます。</p>
+  <div class="script">
+    <details>
+      <summary>説明動画の台本（全文）</summary>
+      <p>この動画では、クレーンゲームの解説動画が、どうやって作られたのかを説明します。 むずかしい言葉が出てきたら、そのつど説明します。 ステップ1は、基準画像を作ることです。 基準画像というのは、場面ごとに先に作っておく、土台の絵のことです。 文字は、この絵には入れません。あとから重ねる方が、読みやすく、直しやすいからです。 ステップ2は、基準画像からクリップをつなぐことです。 クリップというのは、短い動画のかたまりのことです。基準画像を動かして作ります。 次の場面は、前のクリップの最後の絵から続けて作ります。絵が急に変わらず、自然につながります。 ステップ3は、声を作ることです。 声は、エーアイの声を使います。速さは、作る時に調整します。 あとから声を引き伸ばすと、声の感じが変わってしまうからです。 ステップ4は、効果音で抑揚を作ることです。 この動画にビージーエムは入っていません。代わりに、落ちる音や光る音など、場面に合った音を置いています。 音があると、映像の動きが伝わりやすくなります。 ステップ5は、テロップと図解部品を合成することです。 テロップは、画面に出る字幕のことです。金額やゲージのような数字も、声に出さず画面で見せます。 声と画面で役割を分けると、短い時間でも伝わりやすくなります。 ステップ6は、つなぎと明るさを確認することです。 場面と場面の間は、0.3秒だけ重ねて切り替えます。 暗い場面は、明るさを数字で測って確認します。見にくいまま公開しないのが、大事なところです。 ここまでが、作り方の全体の流れです。 下のステップを1つずつチェックしながら、自分のペースで進めてください。</p>
+    </details>
+  </div>
+
+<section class="step locked" id="step1" data-step="1">
+  <h2><span class="badge">ステップ1</span> 基準画像を作る</h2>
+  <img class="stepimg" src="img/step1.jpg" alt="ステップ1の説明画像">
+  <p class="body">場面ごとに、<br>土台になる絵を1枚作ります<br>絵の中に、文字は入れません<br>クマや機械の形は、場面が変わっても<br>同じ見た目にそろえます</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step1.mp4"></video>
+  <p class="confirm">ここまでで、場面の数だけ、土台の絵がそろっているはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="1"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+<section class="step locked" id="step2" data-step="2">
+  <h2><span class="badge">ステップ2</span> 基準画像からクリップをつなぐ</h2>
+  <img class="stepimg" src="img/step2.jpg" alt="ステップ2の説明画像">
+  <p class="body">基準画像を動かして、<br>短い動画（クリップ）にします<br>次の場面は、前のクリップの<br>最後の絵から続けて作ります<br>動きが大きすぎる場面は、<br>使う区間を短く切ります</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step2.mp4"></video>
+  <p class="confirm">ここまでで、場面の切り替わりで、絵が急に変わっていないはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="2"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+<section class="step locked" id="step3" data-step="3">
+  <h2><span class="badge">ステップ3</span> 声を作る</h2>
+  <img class="stepimg" src="img/step3.jpg" alt="ステップ3の説明画像">
+  <p class="body">台本を用意して、<br>エーアイの声で読み上げます<br>声の速さは、作る時に決めます<br>（あとから引き伸ばしません）<br>行と行の間は、短くそろえます</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step3.mp4"></video>
+  <p class="confirm">ここまでで、全行の声が、同じ速さと声量ではいっているはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="3"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+<section class="step locked" id="step4" data-step="4">
+  <h2><span class="badge">ステップ4</span> 効果音で抑揚を作る</h2>
+  <img class="stepimg" src="img/step4.jpg" alt="ステップ4の説明画像">
+  <p class="body">ビージーエムは入れません<br>落ちる音や光る音など、<br>場面に合った音を置きます<br>音は、動きが起きる瞬間に合わせます</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step4.mp4"></video>
+  <p class="confirm">ここまでで、音だけ聞いても、場面の動きが想像できるはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="4"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+<section class="step locked" id="step5" data-step="5">
+  <h2><span class="badge">ステップ5</span> テロップと図解部品を合成する</h2>
+  <img class="stepimg" src="img/step5.jpg" alt="ステップ5の説明画像">
+  <p class="body">字幕（テロップ）は、<br>声の行ごとに切り替えます<br>金額やゲージは、声に出さず<br>画面で見せます<br>ロゴは、実物の画像を使います</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step5.mp4"></video>
+  <p class="confirm">ここまでで、数字やロゴが、声の内容と合っているはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="5"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+<section class="step locked" id="step6" data-step="6">
+  <h2><span class="badge">ステップ6</span> つなぎと明るさを確認する</h2>
+  <img class="stepimg" src="img/step6.jpg" alt="ステップ6の説明画像">
+  <p class="body">場面の間は、0.3秒だけ重ねて<br>切り替えます<br>暗い場面は、明るさを数字で測ります<br>実物のフレームを抜いて、<br>画風と文字の位置を確認します</p>
+  <video controls preload="none" playsinline poster="poster.jpg" src="step6.mp4"></video>
+  <p class="confirm">ここまでで、全場面のフレームで、文字が読めて、画風がそろっているはず。</p>
+  <label class="check"><input type="checkbox" class="step-check" data-step="6"> できたらチェック（チェックすると次のステップが開きます）</label>
+</section>
+  <section class="step" id="done">
+    <h2>おつかれさまでした</h2>
+    <img class="avatar" src="img/avatar-side.jpg" alt="作業中のマーシー">
+    <p class="body">6つのステップは、以上です<br>分からなくなったら、<br>上のまとめ動画に戻ってください</p>
+  </section>
+</div>
+<script>
+  const KEY = 'mercy-bonus-progress-crane';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const checks = document.querySelectorAll('.step-check');
+  function refresh() {
+    let open = 1;
+    checks.forEach(c => { if (saved[c.dataset.step]) open = Math.max(open, Number(c.dataset.step) + 1); });
+    document.querySelectorAll('.step[data-step]').forEach(s => {
+      s.classList.toggle('locked', Number(s.dataset.step) > open);
+    });
+    checks.forEach(c => { c.checked = !!saved[c.dataset.step]; });
+  }
+  checks.forEach(c => c.addEventListener('change', () => {
+    saved[c.dataset.step] = c.checked;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    refresh();
+  }));
+  refresh();
+</script>
+</body>
+</html>
