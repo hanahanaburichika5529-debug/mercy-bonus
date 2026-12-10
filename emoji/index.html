@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTとスマホでつくる 動くLINE絵文字の作り方 ― 手順とコピペ用プロンプト</title>
+<meta name="description" content="ChatGPTにお願い文を送るだけで、動くLINE絵文字を作って販売申請まで進める手順。そのまま使えるコピペ用プロンプトと、ステップごとの説明動画つき。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  @media (max-width:480px){ h1{ font-size:25px; } }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  table{ border-collapse:collapse; width:100%; margin:10px 0; font-size:16px; }
+  th,td{ border:1px solid var(--line); padding:8px 12px; text-align:left; }
+  th{ background:#fff7f2; }
+  tr.total td{ font-weight:800; background:#fff7f2; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .tips{ background:#fff7f2; border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .tips h3{ margin:0 0 6px; font-size:16.5px; }
+  .tips ul{ margin:4px 0 2px 1.2em; }
+  .tips li{ margin:6px 0; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+
+<style>
+/* ステップチェック式ゲート（進行の仕組み） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="brand-band">マーシー式</div>
+<main>
+<header>
+  <h1>ChatGPTとスマホでつくる<br>動くLINE絵文字の作り方</h1>
+  <p>動画で紹介した作り方を、そのまま真似できる形にまとめました。<br>コピペ用プロンプトは、コピーしてそのまま使えます。</p>
+</header>
+
+<section>
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <ol style="margin:0 0 0 1.2em;">
+      <li>準備するものをそろえる</li>
+      <li>ChatGPTにプロンプトを送って、絵文字のもとになる画像を作る</li>
+      <li>メーカーに入れて、動く絵文字のセットにする</li>
+      <li>LINE Creators Marketで販売申請する（タイと台湾にもチェック）</li>
+    </ol>
+  </div>
+  <div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+  <p>絵を描けなくても大丈夫です。</p>
+  <p>お願いの文（プロンプト）を送ると、<br>ChatGPTが絵を作ってくれます。</p>
+  <p>この資料は作り方の手順であり、<br>売れることや収益を保証するものではありません。</p>
+  <p class="dl"><a href="downloads/動くLINE絵文字-作り方とコピペ用プロンプト.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section>
+  <h2>まずはまとめ動画で全体を見る</h2>
+  <p>この特典全体の「まとめ」の動画です。<br>全体の流れを、パソコンが苦手な人向けに、1つずつ説明しています。</p>
+  <p>読み上げに合わせた字幕が付いているので、<br>流しながら本文を読むこともできます。</p>
+  <p>まず動画でイメージをつかんでから、<br>下の手順に進むのがおすすめです。</p>
+  <video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+
+<section>
+  <h2>動画の台本（全文）</h2>
+  <p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+  <h3>全体の流れ</h3>
+  <p>ChatGPTとスマホで、動くLINE絵文字が作れたら、うれしくないですか。</p>
+  <p>作るのは、白い猫の動く絵文字8種類です。</p>
+  <p>ChatGPTにお願いして絵を作り、専用のメーカーで動かして、販売申請まで進めます。</p>
+  <p>パソコンが苦手でも大丈夫。この動画で、手順を1つずつ説明します。</p>
+  <p>やることは4つ。準備する。プロンプトを送る。メーカーで動かす。販売申請をする。順番に説明します。</p>
+  <h3>使うもの（ChatGPTとスマホ・パソコンとLINEアカウント）</h3>
+  <p>使うものは、大きく3つです。</p>
+  <p>1つ目は、ChatGPT。お願い文を送ると、絵を作ってくれるAIです。</p>
+  <p>2つ目は、スマホかパソコン。作業は、この画面の中で進めます。</p>
+  <p>3つ目は、LINEのアカウント。最後の販売申請の時に、ログインで使います。</p>
+  <p>あとで出てくる言葉も、先に説明します。プロンプトは、AIへのお願い文です。</p>
+  <p>LINE絵文字は、LINEのトークで送れる、動く絵文字のことです。</p>
+  <h3>ステップ1　準備するもの</h3>
+  <p>ステップ1は、使うものをそろえることです。</p>
+  <p>ChatGPTを、開けるようにしておきます。アプリでも、ブラウザでも大丈夫です。</p>
+  <p>「動くLINEスタンプ・絵文字メーカー」も、ブラウザで開けます。ステップ3で使います。</p>
+  <p>LINEのアカウントも、用意しておきます。</p>
+  <h3>ステップ1　つまずきやすい点とコツ</h3>
+  <p>ステップ1で、つまずきやすい点とコツを、3つ伝えます。</p>
+  <p>1つ目。ChatGPTで画像を作れるプランは、変わることがあります。始める前に、公式の案内で確認しておくと安心です。</p>
+  <p>2つ目。メーカーは、開けるかどうかだけ確認しておきます。実際に使うのは、ステップ3です。</p>
+  <p>3つ目。LINEのログイン情報を、先に確認しておきます。メールアドレスとパスワードが手元にあるか見ておくと、最後で止まりません。</p>
+  <h3>ステップ2　ChatGPTにプロンプトを送る</h3>
+  <p>ステップ2は、ChatGPTに、プロンプトを送ることです。</p>
+  <p>プロンプトは、このページに置いてあります。コピーして、そのまま貼ります。</p>
+  <p>中身は、白くて丸い猫を8種類、2行4列に並べる、お願いです。</p>
+  <p>送ると、絵文字のもとになる画像が、できあがります。</p>
+  <h3>ステップ2　できあがる画像</h3>
+  <p>できあがるのは、8種類の猫が並んだ、1枚の画像です。</p>
+  <p>ポーズは、笑顔、おじぎ、喜ぶ、応援、驚く、泣く、眠る、手を振る、の8つです。</p>
+  <p>背景は、透過になっています。透過は、背景が透けている、という意味です。</p>
+  <p>猫の色や形を変えたい時は、お願いの文を書き換えて、もう一度送ります。</p>
+  <h3>ステップ2　つまずきやすい点とコツ</h3>
+  <p>ステップ2で、つまずきやすい点とコツを、3つ伝えます。</p>
+  <p>1つ目。できあがったら、まず3つを確認します。猫が8種類そろっているか。重なっていないか。背景が透過になっているか。</p>
+  <p>お願いした内容と、見比べてください。</p>
+  <p>2つ目。気になるところだけ直します。文を全部作り直す必要はありません。変えたいところだけ書き換えて、もう一度送ります。</p>
+  <p>3つ目。気に入った絵は、先に保存しておきます。同じ文を送っても、毎回ちがう絵ができます。</p>
+  <h3>ステップ3　メーカーに入れる</h3>
+  <p>ステップ3は、できた画像を、メーカーに入れることです。</p>
+  <p>「動くLINEスタンプ・絵文字メーカー」を、ブラウザで開きます。</p>
+  <p>種類は、「アニメーション絵文字」を選びます。アニメーションは、動く、という意味です。</p>
+  <p>さきほどの画像を入れると、絵文字が1つずつに、切り分けられます。</p>
+  <h3>ステップ3　大きさと動きの確認</h3>
+  <p>大きさには、決まりがあります。</p>
+  <p>アニメーション絵文字は、180×180ピクセル。300KB以下です。</p>
+  <p>メイン画像は、240×240ピクセルです。</p>
+  <p>プレビューで、動きを確認します。止まって見える時は、「もう一度再生」のボタンで見直せます。</p>
+  <p>問題なければ、動く絵文字のセットの完成です。</p>
+  <h3>ステップ3　つまずきやすい点とコツ</h3>
+  <p>ステップ3で、つまずきやすい点とコツを、4つ伝えます。</p>
+  <p>1つ目。種類の選び間違いに注意してください。種類は「アニメーション絵文字」です。</p>
+  <p>似た名前の項目があるので、押す前にもう一度見てください。</p>
+  <p>2つ目。止まって見えたら、「もう一度再生」のボタンで見直せます。壊れたわけではありません。</p>
+  <p>3つ目。保存の前に、大きさをもう一度確認します。アニメーション絵文字は、180×180ピクセル。300KB以下です。</p>
+  <p>メイン画像は、240×240ピクセルです。</p>
+  <p>4つ目。メイン画像は「顔」になる絵を選びます。一覧で最初に見える画像なので、笑顔など、一番分かりやすい絵がおすすめです。</p>
+  <h3>ステップ4　販売申請をする</h3>
+  <p>ステップ4は、LINE Creators Marketで、販売申請をすることです。</p>
+  <p>Creators Marketは、LINEの公式の販売サイトです。LINEのアカウントで、ログインします。</p>
+  <p>絵文字の登録の画面で、作った絵文字と、メイン画像を入れます。</p>
+  <p>申請すると、審査があります。結果が出るまで、待ちます。</p>
+  <h3>ステップ4　大事なポイント（タイと台湾）</h3>
+  <p>ここで、大事なポイントが、1つあります。</p>
+  <p>販売エリアは、日本だけにしないで、タイと台湾にも、チェックを入れます。</p>
+  <p>どちらも、LINEが毎日使われている国です。</p>
+  <p>販売できる国が増えるので、売れる可能性が、上がります。</p>
+  <h3>ステップ4　つまずきやすい点とコツ</h3>
+  <p>ステップ4で、つまずきやすい点とコツを、3つ伝えます。</p>
+  <p>1つ目。販売エリアのチェック忘れが、一番多いです。</p>
+  <p>申請を出す前に、日本・タイ・台湾の3つにチェックが入っているか、最後にもう一度確認してください。</p>
+  <p>2つ目。審査は、結果が出るまで待ちます。時間がかかることがあります。</p>
+  <p>3つ目。他人の絵を真似した絵文字は申請しません。他人のキャラクターや、有名な絵を真似したものは作らないでください。</p>
+  <h3>注意点（お金と権利の扱い）</h3>
+  <p>最後に、注意点が3つあります。</p>
+  <p>1つ目、お金のことです。販売の手数料や、受け取りの条件は、公式の案内で確認してください。</p>
+  <p>2つ目、権利のことです。他人のキャラクターや、有名な絵を真似した絵文字は、作らないでください。</p>
+  <p>3つ目、売れる保証はありません。売れるかどうかは、絵の内容やタイミングによります。</p>
+  <p>ChatGPTで画像を作れるプランは、変わることがあります。公式の案内で確認してください。</p>
+  <p>無理のない範囲で、小さく始めてください。</p>
+  <h3>締め</h3>
+  <p>コピペ用のプロンプトは、このページに全部置いてあります。</p>
+  <p>コピーして、そのまま使えます。</p>
+  <p>これからも作り方を出していくので、マーシーをフォローしてね。</p>
+</section>
+
+<section>
+  <h2><span class="no">01</span>準備するもの</h2>
+  <p>使うものは、大きく3つです。</p>
+  <p>ChatGPTと、スマホかパソコンと、<br>LINEのアカウントです。</p>
+  <h3>準備の手順</h3>
+  <ol>
+    <li>ChatGPTを開けるようにします<br>（アプリでも、ブラウザでも大丈夫です）</li>
+    <li>「動くLINEスタンプ・絵文字メーカー」を、ブラウザで開けるようにします<br>（ステップ3で使います）</li>
+    <li>LINEのアカウントを用意します<br>（販売申請の時に、ログインで使います）</li>
+  </ol>
+  <h3>言葉の説明</h3>
+  <ul>
+    <li><strong>プロンプト</strong>：AIへのお願い文のことです</li>
+    <li><strong>LINE絵文字</strong>：LINEのトークで送れる、動く絵文字のことです</li>
+    <li><strong>透過</strong>：背景が透けている、という意味です</li>
+  </ul>
+  <div class="tips">
+    <h3>つまずきやすい点とコツ</h3>
+    <ul>
+      <li><strong>画像が作れるか、先に確認</strong>：ChatGPTで画像を作れるプランは、変わることがあります。<br>始める前に、公式の案内で確認しておくと安心です</li>
+      <li><strong>メーカーは「開けるか」だけ確認</strong>：実際に使うのはステップ3です。<br>今は、ブラウザで開けることだけ見ておけば大丈夫です</li>
+      <li><strong>LINEのログイン情報を先に確認</strong>：ステップ4で、LINEアカウントのログインを使います。<br>メールアドレスとパスワードが手元にあるか、先に見ておくと、最後で止まりません</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step1.jpg" alt="ステップ1「準備するもの」の説明場面">
+    <video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>ChatGPTにプロンプトを送る</h2>
+  <p>プロンプト（AIへのお願い文）を、<br>ChatGPTに送ります。</p>
+  <p>下の文をコピーして、<br>そのまま貼ってください。</p>
+  <h3>コピペ用プロンプト（コピーしてそのまま使えます）</h3>
+  <pre id="prompt-1">LINE絵文字のもとになる画像を作ってください
+白くて丸いねこのキャラクターを8種類
+笑顔 おじぎ 喜ぶ 応援 驚く 泣く 眠る 手を振る
+2行×4列に等間隔で配置
+太いこげ茶の線と淡いクリーム色
+文字なし 背景透過 各キャラクターが重ならないようにしてください</pre>
+  <button class="btn" type="button" data-copy="prompt-1" data-status="st1">プロンプトをコピー</button>
+  <p class="status" id="st1" role="status" aria-live="polite"></p>
+  <h3>送り方</h3>
+  <ol>
+    <li>上のボタンを押して、プロンプトをコピーします</li>
+    <li>ChatGPTの入力欄に貼って、送ります</li>
+    <li>8種類の猫が並んだ、1枚の画像ができます</li>
+  </ol>
+  <ul>
+    <li>ポーズは「笑顔・おじぎ・喜ぶ・応援・驚く・泣く・眠る・手を振る」の8つです</li>
+    <li>背景は透過（背景が透けている状態）になっています</li>
+    <li>猫の色や形を変えたい時は、お願いの文を書き換えて、もう一度送ります</li>
+  </ul>
+  <div class="tips">
+    <h3>つまずきやすい点とコツ</h3>
+    <ul>
+      <li><strong>できあがったら、まず3つを確認</strong>：猫が8種類そろっているか／キャラクター同士が重なっていないか／背景が透過になっているか。<br>プロンプトでお願いした内容と、見比べてください</li>
+      <li><strong>気になるところだけ直す</strong>：文を全部作り直す必要はありません。<br>色や形など、変えたいところだけ書き換えて、もう一度送ります</li>
+      <li><strong>気に入った絵は先に保存</strong>：同じ文を送っても、毎回ちがう絵ができます。<br>気に入った絵が出たら、あとで探さなくて済むように、先に保存しておきましょう</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step2.jpg" alt="ステップ2「ChatGPTにプロンプトを送る」の説明場面">
+    <video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>メーカーで動く絵文字にする</h2>
+  <p>できた画像を、<br>「動くLINEスタンプ・絵文字メーカー」に入れます。</p>
+  <h3>メーカーでの手順</h3>
+  <ol>
+    <li>メーカーを、ブラウザで開きます</li>
+    <li>種類は「アニメーション絵文字」を選びます<br>（アニメーションは、動く、という意味です）</li>
+    <li>ステップ2の画像を入れます<br>（絵文字が1つずつに、切り分けられます）</li>
+    <li>プレビューで、動きを確認します<br>（止まって見える時は、「もう一度再生」のボタンで見直せます）</li>
+    <li>できあがった絵文字を、保存します</li>
+  </ol>
+  <h3>大きさの決まり</h3>
+  <table>
+    <tr><th>種類</th><th>大きさ</th></tr>
+    <tr><td>アニメーション絵文字</td><td>180×180px・300KB以下</td></tr>
+    <tr><td>メイン画像</td><td>240×240px</td></tr>
+  </table>
+  <p>メイン画像は、<br>一覧で最初に見える画像です。</p>
+  <div class="tips">
+    <h3>つまずきやすい点とコツ</h3>
+    <ul>
+      <li><strong>種類の選び間違いに注意</strong>：種類は「アニメーション絵文字」です。<br>似た名前の項目があるので、押す前にもう一度見てください</li>
+      <li><strong>止まって見えたら「もう一度再生」</strong>：プレビューで動きが止まって見える時は、壊れたわけではありません。<br>「もう一度再生」のボタンで見直せます</li>
+      <li><strong>保存の前に、大きさをもう一度確認</strong>：アニメーション絵文字は180×180px・300KB以下、メイン画像は240×240pxです。<br>上の表と見比べてから、保存してください</li>
+      <li><strong>メイン画像は「顔」になる絵を</strong>：メイン画像は、一覧で最初に見える画像です。<br>笑顔など、一番分かりやすい絵を選ぶと、一覧で目に留まりやすくなります</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step3.jpg" alt="ステップ3「メーカーで動く絵文字にする」の説明場面">
+    <video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>販売申請と、タイ・台湾のポイント</h2>
+  <p>LINE Creators Market（ラインの公式の販売サイト）で、<br>販売申請をします。</p>
+  <h3>申請の手順</h3>
+  <ol>
+    <li>Creators Marketを開いて、LINEアカウントでログインします</li>
+    <li>絵文字の登録の画面で、作った絵文字とメイン画像を登録します</li>
+    <li>販売エリアの画面で、日本だけでなく、タイと台湾にもチェックを入れます</li>
+    <li>内容を確認して、申請します<br>（審査があるので、結果が出るまで待ちます）</li>
+  </ol>
+  <h3>大事なポイント</h3>
+  <div class="check">
+    <p style="margin:0;">販売エリアは、タイと台湾にもチェックを入れてください。<br>どちらもLINEが毎日使われている国なので、販売できる国が増えて、売れる可能性が上がります。</p>
+  </div>
+  <div class="tips">
+    <h3>つまずきやすい点とコツ</h3>
+    <ul>
+      <li><strong>販売エリアのチェック忘れが一番多い</strong>：申請を出す前に、日本・タイ・台湾の3つにチェックが入っているか、<br>最後にもう一度確認してください</li>
+      <li><strong>審査は、結果が出るまで待つ</strong>：申請したら、審査があります。<br>時間がかかることがあるので、結果が出るまで待ちましょう</li>
+      <li><strong>他人の絵を真似した絵文字は申請しない</strong>：他人のキャラクターや、有名な絵を真似したものは作らないでください。<br>下の「注意点」にも書いてあります</li>
+    </ul>
+  </div>
+  <div class="step-media">
+    <img src="media/step4.jpg" alt="ステップ4「販売申請とタイ・台湾のポイント」の説明場面">
+    <video controls playsinline preload="none" poster="media/step4.jpg" src="media/step4.mp4"></video>
+    <p class="cap">このステップの説明動画です（画像は動画の中の1場面です）</p>
+  </div>
+</section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
+
+<section>
+  <h2>注意点</h2>
+  <div class="warn">
+    <ul style="margin:0 0 0 1.2em;">
+      <li><strong>手数料や条件は公式で確認する</strong>：販売の手数料や、受け取りの条件は、変わることがあります。<br>公式の案内で、最新の内容を確認してください</li>
+      <li><strong>他人の絵を真似しない</strong>：他人のキャラクターや、有名な絵を真似した絵文字は作らないでください。<br>権利の侵害になることがあります</li>
+      <li><strong>売れる保証はありません</strong>：売れるかどうかは、絵の内容やタイミングによります。<br>無理のない範囲で、小さく始めてください</li>
+      <li><strong>ChatGPTのプランについて</strong>：画像を作れるプランは、変わることがあります。<br>公式の案内で確認してください</li>
+      <li><strong>申請には審査があります</strong>：結果が出るまで、時間がかかることがあります</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+  <p>AIで作る副業の作り方を発信しています。<br>よかったらフォローして、次の作り方も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-emoji";
+  var CONFIRMS = ["ChatGPTとメーカーと、LINEのアカウントが使える状態になっている", "ChatGPTにプロンプトを送って、絵文字のもとになる画像ができている", "メーカーに画像を入れて、動く絵文字のセットができている", "販売申請ができて、販売エリアにタイと台湾も入っている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
