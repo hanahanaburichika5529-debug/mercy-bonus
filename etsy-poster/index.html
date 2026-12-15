@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーシー式｜ChatGPTで作る日本風ポスター ― 手順とコピペ用プロンプト</title>
+<meta name="description" content="ChatGPTにお願い文を送って日本風ポスターを作り、英語の商品説明文まで作ってEtsyに出品する手順。コピペ用プロンプトとステップごとの説明動画つき。">
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  @media (max-width:480px){ h1{ font-size:25px; } }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  table{ border-collapse:collapse; width:100%; margin:10px 0; font-size:16px; }
+  th,td{ border:1px solid var(--line); padding:8px 12px; text-align:left; }
+  th{ background:#fff7f2; }
+  tr.total td{ font-weight:800; background:#fff7f2; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .tips{ background:#fff7f2; border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .tips h3{ margin:0 0 6px; font-size:16.5px; }
+  .tips ul{ margin:4px 0 2px 1.2em; }
+  .tips li{ margin:6px 0; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style><style>
+/* ステップチェック式ゲート（進行の仕組み） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style><style>
+/* 2026-12-11 本人指摘の是正：境目・【】タイトル・派手なマーシー式トップ */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#d94f16 0%,#e2703a 46%,#f2a03d 100%);color:#fff;}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 12% 18%,rgba(255,255,255,.34) 0 7px,transparent 8px),
+ radial-gradient(circle at 38% 82%,rgba(255,230,160,.75) 0 6px,transparent 7px),
+ radial-gradient(circle at 55% 12%,rgba(255,255,255,.28) 0 5px,transparent 6px),
+ radial-gradient(circle at 88% 88%,rgba(255,255,255,.25) 0 9px,transparent 10px),
+ repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 14px,transparent 14px 34px);}
+.hero-inner{position:relative;max-width:760px;margin:0 auto;padding:26px 18px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(132px,.75fr);gap:10px;align-items:center;}
+.hero-badge{display:inline-block;background:#2e2622;color:#ffe2a8;font-weight:900;font-size:14px;letter-spacing:.18em;padding:5px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.75);box-shadow:0 3px 0 rgba(0,0,0,.22);}
+.hero-brand{font-size:64px;line-height:1.12;font-weight:900;letter-spacing:.04em;margin:12px 0 8px;color:#fff;
+ text-shadow:3px 3px 0 #8f2d08,-2px -2px 0 #8f2d08,2px -2px 0 #8f2d08,-2px 2px 0 #8f2d08,0 7px 0 rgba(0,0,0,.20);}
+.hero-sub{display:inline-block;background:rgba(255,255,255,.96);color:#b63d0d;font-weight:900;font-size:16px;line-height:1.5;padding:7px 14px;border-radius:12px;box-shadow:0 4px 0 rgba(143,45,8,.35);}
+.hero-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:5px solid #fff;border-radius:24px;box-shadow:0 12px 28px rgba(90,30,0,.35);transform:rotate(2deg);background:#fff6ea;}
+@media (max-width:480px){.hero-inner{grid-template-columns:minmax(0,1.18fr) 122px;padding:22px 14px 20px;gap:8px}.hero-brand{font-size:42px;white-space:nowrap;letter-spacing:0}.hero-sub{font-size:14.5px;padding:6px 10px}.hero-badge{font-size:12.5px}}
+main section{margin-top:34px;border:2px solid #f0cdbb;box-shadow:0 6px 20px rgba(160,90,50,.10);}
+main section>h2{background:linear-gradient(90deg,#fff0e5,#ffe3d2);border-bottom:3px solid var(--accent);margin:-24px -20px 20px;padding:17px 20px 15px;border-radius:16px 16px 0 0;font-size:22px;font-weight:900;color:#9c3508;}
+main section:has(>h2 .no){margin-top:58px;border:3px solid var(--accent);box-shadow:0 12px 30px rgba(190,90,35,.18);position:relative;}
+main section:has(>h2 .no)>h2{background:linear-gradient(100deg,#d94f16,#e2703a 58%,#f09a35);color:#fff;border-bottom:5px solid #ffd166;padding:20px 20px 18px;font-size:24px;line-height:1.45;text-shadow:0 2px 0 rgba(120,40,0,.28);}
+main section>h2 .no{display:block;width:max-content;max-width:100%;background:#fff;color:#c2410c;border:3px solid #ffd166;border-radius:999px;padding:3px 15px 4px;margin:0 0 9px;font-size:19px;font-weight:900;letter-spacing:.06em;text-shadow:none;box-shadow:0 3px 0 rgba(120,40,0,.25);}
+main section h3{background:#fff1e7;border-left:7px solid var(--accent);border-radius:8px;padding:9px 13px;margin:30px 0 12px;font-size:18px;font-weight:900;color:#8f2d08;line-height:1.55;}
+main section .tips{border:2px solid #f3b98f;border-left:8px solid var(--accent);margin-top:28px;padding:16px;}
+main section .tips h3{background:var(--accent);color:#fff;border-left:none;margin:-16px -16px 14px;padding:11px 16px;border-radius:10px 10px 0 0;font-size:17.5px;}
+.gate-progress{margin-top:42px;border:2.5px dashed var(--accent);}
+section.gate-locked{opacity:.62;}
+</style><style>
+/* 2026-12-11 本人追加指示：ちびキャラ背景いっぱい＋改行の見直し */
+/* 改行（2026-12-11 本人指摘で是正）：「、」や「。」で無理に切らない。
+   本文に句読点直後の強制改行（<br>）は置かず、行いっぱいに流す。
+   1行に入らない時は auto-phrase が文節＝「〜して」「〜できます」「〜しておくと」等の
+   述語＋助動詞のまとまりを割らずに、その境目で折る。非対応ブラウザでも禁則と整形を効かせる */
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+pre{word-break:break-word;}
+h1,h2,h3{text-wrap:balance;}
+table{font-size:15.5px;}
+.nb{white-space:nowrap;}
+/* トップ：ちびキャラを背景いっぱいに敷き、文字は上部のオレンジのグラデーションの上に置く */
+.hero{min-height:clamp(480px,72vw,600px);display:flex;align-items:flex-start;background:#f6e8d8;}
+.hero::before{z-index:2;background:
+ radial-gradient(circle at 10% 8%,rgba(255,255,255,.45) 0 7px,transparent 8px),
+ radial-gradient(circle at 86% 6%,rgba(255,230,160,.9) 0 6px,transparent 7px),
+ radial-gradient(circle at 70% 20%,rgba(255,255,255,.35) 0 5px,transparent 6px),
+ radial-gradient(circle at 24% 26%,rgba(255,230,160,.7) 0 5px,transparent 6px),
+ linear-gradient(180deg,rgba(199,62,10,.97) 0%,rgba(217,79,22,.93) 24%,rgba(226,112,58,.62) 36%,rgba(226,112,58,.14) 47%,rgba(226,112,58,0) 56%);}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;z-index:2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 14px,transparent 14px 34px);-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%);}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;z-index:1;}
+.hero-inner{z-index:3;display:block;width:100%;max-width:760px;margin:0 auto;padding:24px 16px 0;text-align:center;}
+.hero-brand{font-size:76px;margin:14px 0 12px;white-space:nowrap;
+ text-shadow:4px 4px 0 #7c2605,-3px -3px 0 #7c2605,3px -3px 0 #7c2605,-3px 3px 0 #7c2605,0 5px 0 #7c2605,0 10px 18px rgba(90,25,0,.45);}
+.hero-sub{font-size:17px;padding:8px 18px;border:3px solid #ffd166;}
+@media (max-width:480px){
+ .hero{min-height:492px;}
+ .hero-bg{object-position:center 50%;}
+ .hero-inner{padding:20px 12px 0;}
+ .hero-brand{font-size:58px;letter-spacing:.02em;}
+ .hero-sub{font-size:15.5px;padding:7px 14px;}
+ .hero-badge{font-size:13px;}
+}
+</style><style>
+/* 2026-12-15 本人指示：マーシーだとすぐ分かる・見やすく・おしゃれ風に */
+/* ヒーロー：文字が乗る上部のオレンジを均一に濃くして「マーシー式」の下地をそろえる
+   （キャラの髪の濃色が文字の下地にまだらに入らないようにする。顔には色被りを残さない） */
+.hero::before{background:
+ radial-gradient(circle at 10% 8%,rgba(255,255,255,.45) 0 7px,transparent 8px),
+ radial-gradient(circle at 86% 6%,rgba(255,230,160,.9) 0 6px,transparent 7px),
+ radial-gradient(circle at 70% 20%,rgba(255,255,255,.35) 0 5px,transparent 6px),
+ radial-gradient(circle at 24% 26%,rgba(255,230,160,.7) 0 5px,transparent 6px),
+ linear-gradient(180deg,rgba(196,60,9,.98) 0%,rgba(208,70,14,.97) 30%,rgba(226,112,58,.80) 42%,rgba(226,112,58,.30) 52%,rgba(226,112,58,0) 60%);}
+/* 進み具合カード：白カード＋影で、ヒーロー直下でも境目がはっきりする形に */
+.gate-progress{background:#fff;border:2.5px dashed var(--accent);box-shadow:0 6px 18px rgba(160,90,50,.12);padding:18px 16px;}
+/* 非ステップの見出し帯：ステップ帯と同系の色味に寄せて統一感を出す */
+main section>h2{background:linear-gradient(120deg,#ffe7d6,#ffd9bd);color:#8f2d08;}
+main section:has(>h2 .no)>h2{background:linear-gradient(120deg,#d94f16,#e2703a 58%,#f09a35);color:#fff;}
+/* フッターのブランドブロック：最後まで「マーシーの特典」と分かる形に */
+.footer-brand{margin-top:40px;background:linear-gradient(120deg,#d94f16 0%,#e2703a 55%,#f2a03d 100%);border-radius:20px;padding:26px 18px 22px;text-align:center;color:#fff;box-shadow:0 10px 26px rgba(170,80,30,.25);}
+.footer-brand img{width:104px;height:104px;object-fit:cover;object-position:center 18%;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 16px rgba(90,30,0,.35);background:#fff6ea;}
+.footer-brand .fb-name{font-size:30px;font-weight:900;letter-spacing:.06em;margin:10px 0 2px;text-shadow:2px 2px 0 #8f2d08,-1px -1px 0 #8f2d08,1px -1px 0 #8f2d08,-1px 1px 0 #8f2d08;}
+.footer-brand .fb-line{font-size:14.5px;font-weight:700;margin:0;color:#fff;}
+.footer-brand a{display:inline-block;margin-top:14px;background:#fff;color:#b63d0d;font-weight:900;font-size:15px;text-decoration:none;border-radius:999px;padding:10px 24px;box-shadow:0 4px 0 rgba(143,45,8,.4);}
+footer .fine{color:var(--sub);font-size:13.5px;margin-top:16px;}
+</style></head><body>
+<div class="hero"><img class="hero-bg" src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><div class="hero-inner"><span class="hero-badge">✦ 特典ガイド ✦</span><div class="hero-brand">マーシー式</div><span class="hero-sub">順番どおりに進めるだけ！</span></div></div>
+<main>
+<header><h1>ChatGPTで作る<br>日本風ポスター</h1>
+<p>動画で紹介した作り方を、そのまま真似できる形にまとめました。コピペ用プロンプトは、コピーしてそのまま使えます。</p></header>
+
+<section><h2>【全体の流れ】</h2>
+<div class="flow"><ol style="margin:0 0 0 1.2em;">
+<li>ChatGPTにプロンプト①を送って、ポスターの絵を作る</li>
+<li>プロンプト②で、英語のタイトルと説明文とタグを作る</li>
+<li>世界最大級のオンラインマーケットEtsyに出品する</li></ol></div>
+<div class="step-media"><img src="media/posters.jpg" alt="夜桜と三日月、富士と紅葉、波と千鳥の日本風ポスター3枚">
+<p class="cap">できあがる絵の見本です<br>（夜桜と三日月／富士と紅葉／波と千鳥）</p></div>
+<p>絵を描けなくても大丈夫です。お願いの文（プロンプト）を送ると、ChatGPTが絵を作ってくれます。</p>
+<h3>動画の数字の読み方</h3>
+<p>動画の冒頭の「今月の固定費 試算 −¥50,000 毎月 ※目安」は、固定費の試算の目安です。狙う額は、1セット2,500円が月20件で50,000円、という計算でした。</p>
+<p>市場の証拠は、既存出品の¥3,042にレビュー416件が付いていて、3,042×416＝推定1,265,472円<span class="nb">という推定です</span>。画面のショップ名Wagokoro Printsは架空の名前で、画は自作のモックです。</p>
+<p>金額は相場と試算と既存出品の推定であり、売れることや収益を保証するものではありません。</p>
+<div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+<p class="dl"><a href="downloads/ChatGPTで作る日本風ポスター-作り方とコピペ用プロンプト.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+
+<section><h2>【まとめ動画】<br>まずは全体を見る</h2>
+<p>この特典全体の「まとめ」の動画です。パソコンが苦手な人向けに、手順とコツと注意点を1つずつ説明しています。まず動画でイメージをつかんでから、下の手順に進むのがおすすめです。</p>
+<video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video></section>
+
+<section><h2>【動画の台本・全文】</h2>
+<p>動画で話している内容を、そのまま文章でも読めるように置いてあります。</p>
+<h3>全体の流れ</h3>
+<p>ChatGPTで日本風のポスターを作って、Etsyに出品する流れを説明します。</p>
+<p>Etsyは、世界最大級のオンラインマーケットです。</p>
+<p>やることは3つです。ポスターを作る。英語の商品説明文を作る。出品する。</p>
+<p>プロンプトは、AIへのお願い文のことです。<span class="nb">このページ</span>の文をコピーして使えます。</p>
+<p>動画の試算は、2,500円のセットが月20件で50,000円、<span class="nb">という</span>目安です。</p>
+<p>既存出品の証拠は、¥3,042にレビュー416件で、推定1,265,472円<span class="nb">という</span>計算でした。</p>
+<p>どちらも相場と試算の話で、売れることを保証する数字ではありません。</p>
+<h3><span class="nb">ステップ1</span>　ポスターを作る</h3>
+<p><span class="nb">ステップ1</span>は、ChatGPTでポスターの絵を作ることです。</p>
+<p><span class="nb">このページ</span>のプロンプト①を、コピーボタンでコピーしてください。</p>
+<p>ChatGPTを開いて貼り付け、そのまま送ります。</p>
+<p>中身は、モチーフと色、和紙の質感、文字やロゴなし、<span class="nb">という</span>お願いです。</p>
+<p>絵ができたら、大きく表示して隅々まで確認してください。</p>
+<p>気に入ったら、画像を<span class="nb">保存しておきます</span>。</p>
+<p>絵柄を増やす時は、モチーフの行だけを富士と紅葉、波と千鳥、に書き換えます。</p>
+<p>色の行も一緒に変えると、3枚セットの雰囲気がそろいます。</p>
+<h3><span class="nb">ステップ1</span>　つまずきやすい点とコツ</h3>
+<p><span class="nb">ステップ1</span>のコツを、3つ伝えます。</p>
+<p>1つ目。実在の作家名や作品名は、お願い文に入れないでください。</p>
+<p>権利の問題になるので、<span class="nb">オリジナルの絵柄</span>に限ります。</p>
+<p>2つ目。文字や署名のようなものが入ったら、その絵は使わずに作り直してください。</p>
+<p>意味の分からない文字は、買う人が一番気にする所です。</p>
+<p>3つ目。同じ文を送っても、毎回ちがう絵ができます。気に入った絵は、先に<span class="nb">保存しておきましょう</span>。</p>
+<h3><span class="nb">ステップ2</span>　英語の商品説明文</h3>
+<p><span class="nb">ステップ2</span>は、英語の商品説明文を作ることです。</p>
+<p>プロンプト②をコピーして、ChatGPTに送ってください。</p>
+<p>英語のタイトルと説明文、検索用のタグまで、一気にできます。</p>
+<p>タグは、検索で見つけてもらうための言葉の札のことです。</p>
+<p>絵柄がちがう時は、商品と色の行をその絵に合わせて書き換えます。</p>
+<p>できた文章は、メモ帳などに貼って<span class="nb">保存しておきましょう</span>。</p>
+<h3><span class="nb">ステップ2</span>　つまずきやすい点とコツ</h3>
+<p><span class="nb">ステップ2</span>のコツを、3つ伝えます。</p>
+<p>1つ目。対応するサイズは、必ず書いてください。</p>
+<p>2つ目。<span class="nb">デジタル商品</span>で郵送なし、<span class="nb">という</span>一文も必ず入れてください。</p>
+<p>物が届くと思った人との、行き違いを防ぐためです。</p>
+<p>3つ目。英語文の中に、実在の作家名や作品名が混ざっていないか確認します。</p>
+<p>分からない英語は、ChatGPTに日本語で意味を聞き直せば大丈夫です。</p>
+<h3><span class="nb">ステップ3</span>　Etsyに出品する</h3>
+<p><span class="nb">ステップ3</span>は、Etsyに出品することです。</p>
+<p>Etsyの公式サイトで、アカウントとショップを開設します。</p>
+<p>ショップ名と言語、通貨を決めて、受け取りの手続きまで進めてください。</p>
+<p>出品の画面で、ポスターの画像と<span class="nb">ステップ2</span>の英語文を入れます。</p>
+<p><span class="nb">デジタル商品</span>として、購入後に渡す画像データも登録します。</p>
+<p>価格は、まず<span class="nb">2,500円前後</span>から考えるのが動画の試算でした。</p>
+<p>安すぎると手数料で残らず、高すぎると比べた時に選ばれにくくなります。</p>
+<p>内容を確認して、出品すれば完了です。</p>
+<h3><span class="nb">ステップ3</span>　つまずきやすい点とコツ</h3>
+<p><span class="nb">ステップ3</span>のコツを、3つ伝えます。</p>
+<p>1つ目。サムネイルの1枚目は、部屋に飾った画にしてください。</p>
+<p>サムネイルは、一覧で最初に見える画像のことです。</p>
+<p>飾った姿が見えると、買う人が自分の部屋を想像しやすくなります。</p>
+<p>2つ目。手数料と為替で、手取りは変わります。</p>
+<p>価格そのままが入るわけではないので、そこを見込んで値段を決めましょう。</p>
+<p>3つ目。出品の手数料や条件は変わることがあります。公式の案内で、最新の内容を確認してください。</p>
+<h3>注意点</h3>
+<p>最後に、注意点を4つ伝えます。</p>
+<p>1つ目。売上は保証されません。無理のない範囲で、小さく始めてください。</p>
+<p>2つ目。著作権です。使う絵は、<span class="nb">オリジナルの絵柄</span>に限ってください。</p>
+<p>3つ目。Etsyの規約と手数料は、出品前に公式で確認してください。</p>
+<p>4つ目。収入が増えてきたら、確定申告が必要になることがあります。</p>
+<p>記録を残しておいて、分からない時は税務署や専門家に相談してください。</p>
+<p>まずは1セット、出品まで進めてみましょう。マーシーでした。</p>
+</section>
+
+<section><h2><span class="no">【ステップ1】</span>ポスターを作る</h2>
+<p>ChatGPTにプロンプト①を送って、日本風ポスターの絵を作ります。プロンプトは、AIへのお願い文のことです。</p>
+<h3>手順</h3><ol>
+<li>下のプロンプト①を、コピーボタンでコピーしてください</li>
+<li>ChatGPTを開いて貼り付け、そのまま送ります</li>
+<li>絵ができたら大きく表示して、文字や署名のようなものが入っていないか確認します</li>
+<li>気に入ったら、画像を保存しておきます</li></ol>
+<h3>コピペ用プロンプト①</h3>
+<pre id="prompt1">日本風のポスター絵を、縦長の画像で1枚作ってください。
+
+・モチーフ：夜桜と三日月
+・色：深い紺、淡いピンク、生成り色
+・雰囲気：和紙のような質感で、落ち着いた大人の部屋に合う絵
+・構図：枝は画面の左から伸ばし、三日月は右上に置く。余白をたっぷり残す
+・文字、ロゴ、署名、数字は一切入れない
+・実在の作家や作品を真似せず、オリジナルの絵柄で描く
+・額や部屋は描かず、絵そのものだけを画面いっぱいに描く</pre>
+<button class="btn" data-copy="prompt1" data-status="status1">プロンプト①をコピーする</button><p class="status" id="status1"></p>
+<h3>絵柄を増やす言い換え例</h3>
+<p>モチーフと色の行だけを書き換えると、セットの絵が増やせます。ほかの行はそのままにすると、雰囲気がそろいます。</p>
+<ul><li><strong>富士と紅葉</strong>：モチーフは「雪をかぶった富士山と紅葉、大きな夕日」、色は<span class="nb">「朱色、生成り色、深い緑」</span></li>
+<li><strong>波と千鳥</strong>：モチーフは「大きく巻く波と、空を渡る千鳥」、色は「深い紺、生成り色、淡い水色」</li>
+<li><strong>竹林と朝霧</strong>：モチーフは「朝霧の中の竹林と石灯籠」、色は「深い緑、生成り色、淡い金色」</li></ul>
+<div class="tips"><h3>【つまずきやすい点とコツ】</h3><ul><li><strong>実在の作家名や作品名は入れない</strong>：権利の問題になるので、<span class="nb">オリジナルの絵柄</span>に限ってください</li><li><strong>文字が入ったら作り直す</strong>：意味の分からない文字や署名のようなものが入った絵は使わずに、<span class="nb">もう一度</span>作ってください</li><li><strong>気に入った絵は先に保存する</strong>：同じ文を送っても毎回ちがう絵ができるので、保存しておくと安心です</li></ul></div>
+<div class="step-media"><img src="media/step1.jpg" alt="ChatGPTにプロンプト①を送ってポスターができた場面の説明画像"><p class="cap">お願い文を送ると、右の絵のようにポスターができます</p>
+<video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（コツと注意点も読み上げに入っています）</p></div>
+</section>
+
+<section><h2><span class="no">【ステップ2】</span>英語の商品説明文</h2>
+<p>プロンプト②を送ると、英語のタイトルと商品説明文、検索用のタグまで一気にできます。タグは、検索で見つけてもらうための言葉の札のことです。</p>
+<h3>手順</h3><ol>
+<li>下のプロンプト②をコピーしてください</li>
+<li>絵柄がちがう時は、商品と色の行をその絵に合わせて書き換えます</li>
+<li>ChatGPTに送って、タイトルと説明文とタグを受け取ります</li>
+<li>できた文章をメモ帳などに貼って、保存しておきます</li></ol>
+<h3>コピペ用プロンプト②</h3>
+<pre id="prompt2">次のポスターをEtsyで販売するための英語の文章を作ってください。
+
+商品：夜桜と三日月の日本風ポスター（デジタル商品）
+色：深い紺、淡いピンク、生成り色
+雰囲気：和紙のような質感、落ち着いた部屋向け
+
+出してほしいもの
+1. 英語のタイトル（検索で見つかりやすい言葉を入れる）
+2. 英語の商品説明文（部屋に飾る場面が浮かぶ書き方で）
+3. 検索用のタグ（英語で13個まで）
+
+必ず入れること
+・デジタル商品で、郵送される物はないこと
+・印刷して使うデータであること
+・対応するサイズの目安
+・色は画面と印刷で少し変わることがあること
+・実在の作家名や作品名は使わないこと</pre>
+<button class="btn" data-copy="prompt2" data-status="status2">プロンプト②をコピーする</button><p class="status" id="status2"></p>
+<h3>タイトルとタグの見方</h3>
+<p>タイトルは、絵の中身と「Japanese」「Digital Art Print」のような、探す人が打つ言葉が入っているかを見てください。タグは同じ言葉の繰り返しではなく、絵柄と部屋と贈り物の場面に散らばっている方が見つかりやすくなります。</p>
+<div class="tips"><h3>【つまずきやすい点とコツ】</h3><ul><li><strong>サイズを必ず書く</strong>：対応するサイズの目安が説明文に入っているか確認してください</li><li><strong><span class="nb">デジタル商品</span>で郵送なし、を必ず書く</strong>：物が届くと思った人との行き違いを防ぐためです</li><li><strong>作家名が混ざっていないか見る</strong>：分からない英語は、ChatGPTに日本語で意味を聞き直せば大丈夫です</li></ul></div>
+<div class="step-media"><img src="media/step2.jpg" alt="英語のタイトルと商品説明文とタグができた場面の説明画像"><p class="cap">Digital downloadと郵送なしの一文が入っているかを見ます</p>
+<video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（コツと注意点も読み上げに入っています）</p></div>
+</section>
+
+<section><h2><span class="no">【ステップ3】</span>Etsyに出品する</h2>
+<p>Etsyは、世界最大級のオンラインマーケットです。デジタルの商品なので、在庫なし、発送なしで始められます。</p>
+<h3>手順</h3><ol>
+<li>Etsyの公式サイトで、アカウントとショップを開設します</li>
+<li>ショップ名と言語と通貨を決めて、受け取りの手続きまで進めます</li>
+<li>出品の画面で、ポスターの画像とステップ2の英語文を入れます</li>
+<li>デジタル商品として、購入後に渡す画像データも登録します</li>
+<li>価格と内容を確認して、出品します</li></ol>
+<h3>価格の考え方</h3>
+<p>まずは2,500円前後から考えるのが、動画の試算でした。安すぎると手数料で残らず、高すぎると似た商品と比べた時に選ばれにくくなります。枚数とサイズの多さで、少しずつ調整してください。</p>
+<h3>サムネイルの見せ方</h3>
+<p>サムネイルは、一覧で最初に見える画像のことです。1枚目は部屋に飾った画にして、2枚目から絵そのものを大きく見せると、飾った姿と絵の細部の両方が伝わります。</p>
+<div class="step-media"><img src="media/room.jpg" alt="部屋の壁に額装した日本風ポスター3枚を飾った画">
+<p class="cap">1枚目に置く「部屋に飾った画」の見本です</p></div>
+<div class="tips"><h3>【つまずきやすい点とコツ】</h3><ul><li><strong>1枚目は部屋に飾った画にする</strong>：買う人が自分の部屋を想像しやすくなります</li><li><strong>手数料と為替で手取りが変わる</strong>：価格そのままが入るわけではないので、そこを見込んで値段を決めましょう</li><li><strong>条件は公式で確認する</strong>：出品の手数料や条件は変わることがあるので、最新の内容を見てください</li></ul></div>
+<div class="step-media"><img src="media/step3.jpg" alt="Etsyの出品画面に画像と価格を入れた場面の説明画像"><p class="cap">画像と英語文と価格を入れて、出品する画面です</p>
+<video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（コツと注意点も読み上げに入っています）</p></div>
+</section>
+
+<div class="avatar"><img src="media/avatar-side.jpg" alt="横から見た、パソコンで作業しているマーシーのイラスト"></div>
+
+<section><h2>【注意点】</h2><div class="warn"><ul style="margin:0 0 0 1.2em;">
+<li><strong>売上は保証されません</strong>：動画の数字は相場と試算と既存出品の推定です。売れるかどうかは絵の内容やタイミングによるので、無理のない範囲で小さく始めてください</li>
+<li><strong>著作権はオリジナルの絵柄に限る</strong>：実在の作家や作品、キャラクターを真似した絵は作らないでください。権利の侵害になることがあります</li>
+<li><strong>Etsyの規約と手数料を確認する</strong>：出品の決まりと手数料は変わることがあるので、出品前に公式の案内で最新の内容を確認してください</li>
+<li><strong>確定申告の一般的な注意</strong>：収入が増えてきたら確定申告が必要になることがあります。売上と費用の記録を残しておいて、分からない時は税務署や専門家に相談してください</li>
+<li><strong>ChatGPTのプランについて</strong>：画像を作れるプランは変わることがあるので、公式の案内で確認してください</li>
+</ul></div></section>
+
+<footer><div class="footer-brand"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><div class="fb-name">マーシー式</div><p class="fb-line">マーシー｜AIで副業の時間を作る会社員</p><p class="fb-line">AIで作る副業の作り方を発信しています。よかったらフォローして、次の作り方も受け取ってください</p><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></div>
+<p class="fine">Instagram：@mercy_ai_fukugyo</p></footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var st = document.getElementById(btn.getAttribute("data-status"));
+    var text = src.innerText;
+    function done(){ st.textContent = "コピーしました。ChatGPTに貼って使ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ st.textContent = "コピーできませんでした。長押しで選択してください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-etsy-poster";
+  var CONFIRMS = ["日本風ポスターの絵が保存できている", "英語のタイトルと説明文とタグが保存できている", "Etsyに出品できている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body></html>
