@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マーシー式｜トークンの測り方と実測の記録</title>
+<style>
+  :root{ --ink:#2b2320; --sub:#7a6a63; --accent:#e2703a; --pink:#e79fb0; --card:#fff; --bg:#fdf6f1; --line:#f0ddd2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; font-size:17px; }
+  .brand-band{ background:var(--accent); color:#fff; text-align:center; font-weight:900; font-size:32px; letter-spacing:.35em; text-indent:.35em; padding:16px 0 14px; }
+  main{ max-width:680px; margin:0 auto; padding:0 18px 64px; }
+  header{ text-align:center; padding:30px 6px 8px; }
+  h1{ font-size:30px; line-height:1.45; margin:10px 0 6px; }
+  @media (max-width:480px){ h1{ font-size:25px; } }
+  header p{ color:var(--sub); margin:6px 0 0; font-size:15px; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 20px; margin-top:22px; }
+  h2{ font-size:21px; margin:0 0 10px; line-height:1.5; }
+  h2 .no{ color:var(--accent); margin-right:.4em; }
+  h3{ font-size:17px; margin:22px 0 8px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0 8px 1.2em; padding:0; }
+  li{ margin:5px 0; }
+  pre{ background:#2e2622; color:#fdf3ec; border-radius:12px; padding:16px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:10px 0 6px; font-family:inherit; }
+  table{ border-collapse:collapse; width:100%; margin:10px 0; font-size:16px; }
+  th,td{ border:1px solid var(--line); padding:8px 12px; text-align:left; }
+  th{ background:#fff7f2; }
+  tr.total td{ font-weight:800; background:#fff7f2; }
+  .btn{ display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; }
+  .btn:active{ opacity:.8; }
+  .status{ color:var(--accent); font-size:14px; min-height:1.4em; margin:2px 0 0; }
+  .flow{ background:#fff7f2; border:1px dashed var(--pink); border-radius:12px; padding:14px 16px; }
+  .warn{ background:#fff4e5; border-radius:12px; padding:14px 16px; font-size:15.5px; }
+  .check{ background:#fff7f2; border-radius:12px; padding:14px 16px; }
+  .tips{ background:#fff7f2; border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .tips h3{ margin:0 0 6px; font-size:16.5px; }
+  .tips ul{ margin:4px 0 2px 1.2em; }
+  .tips li{ margin:6px 0; }
+  .dl{ text-align:center; }
+  .dl a{ display:inline-block; background:#2e2622; color:#fff; text-decoration:none; border-radius:999px; padding:12px 26px; font-weight:700; font-size:15px; }
+  .movie{ width:100%; display:block; border-radius:14px; background:#2e2622; margin-top:10px; }
+  .step-media{ margin:18px 0 4px; }
+  .step-media img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; }
+  .step-media video{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:14px; background:#000; margin-top:10px; }
+  .step-media .cap{ font-size:13.5px; color:var(--sub); text-align:center; margin:6px 0 0; }
+  .avatar{ text-align:center; margin:16px 0 6px; }
+  .avatar img{ width:230px; max-width:72%; height:auto; border:1px solid var(--line); border-radius:18px; }
+  .avatar .cap{ font-size:13.5px; color:var(--sub); margin:6px 0 0; }
+  footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:34px; }
+</style>
+<style>
+/* ステップチェック式ゲート（進行の仕組み） */
+.gate-progress{ background:#fff7f2; border:1px dashed var(--pink,#e79fb0); border-radius:12px; padding:14px 16px; margin-top:22px; text-align:center; }
+.gate-progress .gate-progress-text{ font-weight:800; font-size:17px; }
+.gate-progress .gate-progress-note{ color:var(--sub,#7a6a63); font-size:14px; margin-top:4px; }
+.gate-reset{ margin-top:8px; background:none; border:none; color:var(--sub,#7a6a63); font-size:13.5px; text-decoration:underline; cursor:pointer; padding:6px 10px; }
+section.gate-locked{ opacity:.5; }
+.gate-lock-note{ background:#f7efe9; border-radius:12px; padding:14px 16px; font-size:15.5px; margin-top:6px; }
+.gate-check{ margin-top:22px; background:#fff7f2; border:1px solid var(--line,#f0ddd2); border-radius:12px; padding:16px; }
+.gate-confirm{ margin:0 0 12px; font-weight:700; }
+.gate-btn{ display:block; width:100%; min-height:62px; font-size:19px; font-weight:800; font-family:inherit; border-radius:14px; border:2.5px solid var(--accent,#e2703a); background:#fff; color:var(--accent,#e2703a); cursor:pointer; padding:14px 12px; }
+.gate-btn:active{ opacity:.75; }
+.gate-btn.is-done{ background:var(--accent,#e2703a); color:#fff; }
+.gate-badge{ display:inline-block; background:var(--accent,#e2703a); color:#fff; font-size:13px; font-weight:800; border-radius:999px; padding:2px 12px; margin-left:.6em; vertical-align:middle; letter-spacing:.05em; }
+.gate-complete{ display:none; background:#fff4e5; border:2px solid var(--accent,#e2703a); border-radius:18px; padding:24px 20px; margin-top:22px; text-align:center; }
+.gate-complete.show{ display:block; }
+.gate-complete .big{ font-size:20px; font-weight:900; margin:0 0 6px; }
+.gate-complete p{ margin:4px 0; }
+</style>
+<style>
+/* 2026-12-11 本人指摘の是正：境目・【】タイトル・派手なマーシー式トップ */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#d94f16 0%,#e2703a 46%,#f2a03d 100%);color:#fff;}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 12% 18%,rgba(255,255,255,.34) 0 7px,transparent 8px),
+ radial-gradient(circle at 38% 82%,rgba(255,230,160,.75) 0 6px,transparent 7px),
+ radial-gradient(circle at 55% 12%,rgba(255,255,255,.28) 0 5px,transparent 6px),
+ radial-gradient(circle at 88% 88%,rgba(255,255,255,.25) 0 9px,transparent 10px),
+ repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 14px,transparent 14px 34px);}
+.hero-inner{position:relative;max-width:760px;margin:0 auto;padding:26px 18px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(132px,.75fr);gap:10px;align-items:center;}
+.hero-badge{display:inline-block;background:#2e2622;color:#ffe2a8;font-weight:900;font-size:14px;letter-spacing:.18em;padding:5px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.75);box-shadow:0 3px 0 rgba(0,0,0,.22);}
+.hero-brand{font-size:64px;line-height:1.12;font-weight:900;letter-spacing:.04em;margin:12px 0 8px;color:#fff;
+ text-shadow:3px 3px 0 #8f2d08,-2px -2px 0 #8f2d08,2px -2px 0 #8f2d08,-2px 2px 0 #8f2d08,0 7px 0 rgba(0,0,0,.20);}
+.hero-sub{display:inline-block;background:rgba(255,255,255,.96);color:#b63d0d;font-weight:900;font-size:16px;line-height:1.5;padding:7px 14px;border-radius:12px;box-shadow:0 4px 0 rgba(143,45,8,.35);}
+.hero-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:5px solid #fff;border-radius:24px;box-shadow:0 12px 28px rgba(90,30,0,.35);transform:rotate(2deg);background:#fff6ea;}
+@media (max-width:480px){.hero-inner{grid-template-columns:minmax(0,1.18fr) 122px;padding:22px 14px 20px;gap:8px}.hero-brand{font-size:42px;white-space:nowrap;letter-spacing:0}.hero-sub{font-size:14.5px;padding:6px 10px}.hero-badge{font-size:12.5px}}
+main section{margin-top:34px;border:2px solid #f0cdbb;box-shadow:0 6px 20px rgba(160,90,50,.10);}
+main section>h2{background:linear-gradient(90deg,#fff0e5,#ffe3d2);border-bottom:3px solid var(--accent);margin:-24px -20px 20px;padding:17px 20px 15px;border-radius:16px 16px 0 0;font-size:22px;font-weight:900;color:#9c3508;}
+main section:has(>h2 .no){margin-top:58px;border:3px solid var(--accent);box-shadow:0 12px 30px rgba(190,90,35,.18);position:relative;}
+main section:has(>h2 .no)>h2{background:linear-gradient(100deg,#d94f16,#e2703a 58%,#f09a35);color:#fff;border-bottom:5px solid #ffd166;padding:20px 20px 18px;font-size:24px;line-height:1.45;text-shadow:0 2px 0 rgba(120,40,0,.28);}
+main section>h2 .no{display:block;width:max-content;max-width:100%;background:#fff;color:#c2410c;border:3px solid #ffd166;border-radius:999px;padding:3px 15px 4px;margin:0 0 9px;font-size:19px;font-weight:900;letter-spacing:.06em;text-shadow:none;box-shadow:0 3px 0 rgba(120,40,0,.25);}
+main section h3{background:#fff1e7;border-left:7px solid var(--accent);border-radius:8px;padding:9px 13px;margin:30px 0 12px;font-size:18px;font-weight:900;color:#8f2d08;line-height:1.55;}
+main section .tips{border:2px solid #f3b98f;border-left:8px solid var(--accent);margin-top:28px;padding:16px;}
+main section .tips h3{background:var(--accent);color:#fff;border-left:none;margin:-16px -16px 14px;padding:11px 16px;border-radius:10px 10px 0 0;font-size:17.5px;}
+.gate-progress{margin-top:42px;border:2.5px dashed var(--accent);}
+section.gate-locked{opacity:.62;}
+</style>
+<style>
+/* 2026-12-11 本人追加指示：ちびキャラ背景いっぱい＋改行の見直し */
+/* 改行（2026-12-11 本人指摘で是正）：「、」や「。」で無理に切らない。
+   本文に句読点直後の強制改行（<br>）は置かず、行いっぱいに流す。
+   1行に入らない時は auto-phrase が文節＝「〜して」「〜できます」「〜しておくと」等の
+   述語＋助動詞のまとまりを割らずに、その境目で折る。非対応ブラウザでも禁則と整形を効かせる */
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+pre{word-break:break-word;}
+h1,h2,h3{text-wrap:balance;}
+table{font-size:15.5px;}
+.nb{white-space:nowrap;}
+/* トップ：ちびキャラを背景いっぱいに敷き、文字は上部のオレンジのグラデーションの上に置く */
+.hero{min-height:clamp(480px,72vw,600px);display:flex;align-items:flex-start;background:#f6e8d8;}
+.hero::before{z-index:2;background:
+ radial-gradient(circle at 10% 8%,rgba(255,255,255,.45) 0 7px,transparent 8px),
+ radial-gradient(circle at 86% 6%,rgba(255,230,160,.9) 0 6px,transparent 7px),
+ radial-gradient(circle at 70% 20%,rgba(255,255,255,.35) 0 5px,transparent 6px),
+ radial-gradient(circle at 24% 26%,rgba(255,230,160,.7) 0 5px,transparent 6px),
+ linear-gradient(180deg,rgba(199,62,10,.97) 0%,rgba(217,79,22,.93) 24%,rgba(226,112,58,.62) 36%,rgba(226,112,58,.14) 47%,rgba(226,112,58,0) 56%);}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;z-index:2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 14px,transparent 14px 34px);-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%);}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;z-index:1;}
+.hero-inner{z-index:3;display:block;width:100%;max-width:760px;margin:0 auto;padding:24px 16px 0;text-align:center;}
+.hero-brand{font-size:76px;margin:14px 0 12px;white-space:nowrap;
+ text-shadow:4px 4px 0 #7c2605,-3px -3px 0 #7c2605,3px -3px 0 #7c2605,-3px 3px 0 #7c2605,0 5px 0 #7c2605,0 10px 18px rgba(90,25,0,.45);}
+.hero-sub{font-size:17px;padding:8px 18px;border:3px solid #ffd166;}
+@media (max-width:480px){
+ .hero{min-height:492px;}
+ .hero-bg{object-position:center 50%;}
+ .hero-inner{padding:20px 12px 0;}
+ .hero-brand{font-size:58px;letter-spacing:.02em;}
+ .hero-sub{font-size:15.5px;padding:7px 14px;}
+ .hero-badge{font-size:13px;}
+}
+</style>
+</head><body>
+<div class="hero"><img class="hero-bg" src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><div class="hero-inner"><span class="hero-badge">✦ 特典ガイド ✦</span><div class="hero-brand">マーシー式</div><span class="hero-sub">数字は自分で測って確かめる！</span></div></div>
+<main>
+<header>
+<h1>トークンの測り方と<br>実測の記録</h1>
+<p>動画の続きの詳細版です。自分の資料でトークンを測る手順と、僕が実際に測った数字の内訳をまとめました。</p>
+</header>
+<section>
+<h2></h2>
+<div class="flow">
+<ol style="margin:0 0 0 1.2em;">
+<li>自分の資料で測ってみる（測り方の手順）</li>
+<li>実測データの内訳を見る</li>
+<li>正しい渡し方を知る</li>
+</ol>
+</div>
+<div class="avatar"><img src="media/avatar-front.jpg" alt="パソコンで作業しているマーシーのイラスト"><p class="cap">この特典を作ったマーシーです</p></div>
+<p>トークンは、AIが読む文字の量のことです。資料を渡すと、その文字の量だけAIの利用枠を使います。</p>
+<p>「PDFをMarkdownに変えると約7割減る」という話を、僕が自分の資料で測ったら、減ったのは1.5%でした。この特典は、その測り方と数字の内訳の記録です。</p>
+<p>数字は資料の作りで変わります。この記録は文字中心の資料での実測で、どんな資料でも同じ割合になるわけではありません。</p>
+<p class="dl"><a href="downloads/トークンの測り方と実測の記録.md" download>この資料を保存する（テキスト版）</a></p>
+</section>
+<section>
+<h2><br>まずは全体を見る</h2>
+<p>この特典全体の「まとめ」の動画です。全体の流れを、1つずつ説明しています。</p>
+<p>読み上げに合わせた字幕が付いているので、流しながら本文を読むこともできます。</p>
+<p>まず動画でイメージをつかんでから、下の手順に進むのがおすすめです。</p>
+<video class="movie" controls preload="metadata" poster="explainer-poster.jpg" src="explainer.mp4"></video>
+</section>
+<section>
+<h2></h2>
+<p>動画で話している内容を、そのまま文章でも読めるように置いてあります。動画を流しながら読むこともできます。</p>
+<h3>全体の流れ</h3>
+<p>トークンの測り方と、僕の実測の記録をまとめました。</p>
+<p>トークンは、AIが読む文字の量のことです。</p>
+<p>この特典では、自分の資料で測る手順と、僕が実際に測った数字の内訳を全部見せます。</p>
+<p>数字は資料の作りで変わります。人の数字をうのみにせず、自分の資料で確かめるための記録です。</p>
+<h3>ステップ1　自分の資料で測ってみる</h3>
+<p>ステップ1は、自分の資料で測ってみることです。</p>
+<p>まず、ふだんAIに渡している資料を1つ決めます。</p>
+<p>次に、その資料をPDFのまま読み込ませた時のトークン数を記録します。</p>
+<p>今度は、同じ資料をMarkdownに変えてから渡し、トークン数を記録します。</p>
+<p>最後に、2つの数字を並べて、どれだけ減ったかを計算します。</p>
+<p>ここまでで、自分の資料での減り方が測れているはずです。</p>
+<h3>ステップ1　つまずきやすい点とコツ</h3>
+<p>ステップ1のコツを、3つ伝えます。</p>
+<p>1つ目。比べる時は、資料も数え方もそろえてください。条件が違うと、比べる意味がなくなります。</p>
+<p>2つ目。トークンの数え方は、使う道具で変わります。絶対の数字ではなく、減った割合で見てください。</p>
+<p>3つ目。測る資料は、文字中心のものから始めるのがおすすめです。画像が多い資料は、また話が変わります。</p>
+<h3>ステップ2　実測データの内訳</h3>
+<p>ステップ2は、僕の実測データの内訳です。</p>
+<p>資料は、自作の日本語文書で、全5ページ、3,568字です。</p>
+<p>PDFのまま読ませると、3,543トークンでした。</p>
+<p>Markdownに変えると、3,491トークン。差は52で、減ったのは1.5%だけでした。</p>
+<p>要約を使い回すと320トークンで、約91%減りました。</p>
+<p>ただし要約に残った文字は296字で、元の約8%しかありません。</p>
+<p>ここまでで、実測の内訳が見えているはずです。</p>
+<h3>ステップ2　つまずきやすい点とコツ</h3>
+<p>ステップ2のコツを、3つ伝えます。</p>
+<p>1つ目。PDFの余白やレイアウトが占める分は、僕の実測ではごくわずかでした。</p>
+<p>2つ目。要約で減るのは、情報を捨てた分です。細部が要る場面では、要約では足りません。</p>
+<p>3つ目。この数字は、文字中心の資料での実測です。画像が多い資料やスキャンした資料では、結果が変わる可能性があります。</p>
+<h3>ステップ3　正しい渡し方</h3>
+<p>ステップ3は、正しい渡し方です。</p>
+<p>減らしたい時は、形式の変換より先に、渡す量を絞ります。</p>
+<p>資料は、必要なページや章だけを選んで渡します。</p>
+<p>要約の使い回しは、要点だけで足りる場面に限ります。</p>
+<p>何割減るかは、資料の作りで変わります。気になる数字は、自分の資料で小さく測ってから判断してください。</p>
+<p>ここまでで、渡し方の判断ができるようになっているはずです。</p>
+<h3>ステップ3　つまずきやすい点とコツ</h3>
+<p>ステップ3のコツを、3つ伝えます。</p>
+<p>1つ目。渡す前に、今回の用事に必要な部分はどこか、一度立ち止まって絞ってください。</p>
+<p>2つ目。要約で足りる場面かどうかは、細部が必要かで判断します。数字や固有名詞が要る場面では、原文を渡してください。</p>
+<p>3つ目。測った結果は、この特典のように記録に残しておくと、次の判断に使えます。</p>
+<h3>注意点</h3>
+<p>最後に、注意点を伝えます。</p>
+<p>この特典の数字は、文字中心の自作資料で測った、僕の実測です。どんな資料でも同じ割合になるとは限りません。</p>
+<p>画像が多い資料や、スキャンした資料での減り方は、今回は測っていません。</p>
+<p>トークンの数え方は道具によって変わるため、他の人の数字とそのまま比べることはできません。</p>
+<p>数字は目安として受け取り、最後は自分の実測を信じるのが確実です。</p>
+</section>
+<section>
+<h2><span class="no"></span>自分の資料で測ってみる</h2>
+<div class="step-media">
+<img src="media/step1.jpg" alt="ステップ1「自分の資料で測ってみる」の説明場面">
+<video controls playsinline preload="none" poster="media/step1.jpg" src="media/step1.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（画像は動画の中の1場面です）</p>
+</div>
+<ol>
+<li>ふだんAIに渡している資料を1つ決めます</li>
+<li>その資料をPDFのまま読み込ませた時のトークン数を記録します</li>
+<li>同じ資料をMarkdownに変えてから渡し、トークン数を記録します</li>
+<li>2つの数字を並べて、どれだけ減ったかを計算します</li>
+</ol>
+<h3>つまずきやすい点とコツ</h3>
+<ul>
+<li>比べる時は、資料も数え方もそろえてください。条件が違うと、比べる意味がなくなります。</li>
+<li>トークンの数え方は、使う道具で変わります。絶対の数字ではなく、減った割合で見てください。</li>
+<li>測る資料は、文字中心のものから始めるのがおすすめです。画像が多い資料は、また話が変わります。</li>
+</ul>
+</section>
+<section>
+<h2><span class="no"></span>実測データの内訳を見る</h2>
+<div class="step-media">
+<img src="media/step2.jpg" alt="ステップ2「実測データの内訳を見る」の説明場面">
+<video controls playsinline preload="none" poster="media/step2.jpg" src="media/step2.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（画像は動画の中の1場面です）</p>
+</div>
+<p>僕が測った資料は、自作の日本語文書（全5ページ・3,568字・表が2つ）です。数え方は1つの道具でそろえました。</p>
+<table>
+<tr><th>渡し方</th><th>トークン数</th></tr>
+<tr><td>PDFのまま（配置を保持して抽出）</td><td>3,543</td></tr>
+<tr><td>PDFのまま（文章のみ抽出）</td><td>3,491</td></tr>
+<tr><td>Markdown化</td><td>3,491</td></tr>
+<tr><td>要約の使い回し</td><td>320</td></tr>
+<tr class="total"><td>PDFのまま → Markdown化の差</td><td>52（1.5%減）</td></tr>
+</table>
+<p>要約は約91%減りましたが、要約に残った文字は296字で、元の文章の約8%しかありません。減った分は、情報を要約して捨てた分です。</p>
+<h3>つまずきやすい点とコツ</h3>
+<ul>
+<li>PDFの余白やレイアウトが占める分は、僕の実測ではごくわずかでした。</li>
+<li>要約で減るのは、情報を捨てた分です。細部が要る場面では、要約では足りません。</li>
+<li>この数字は文字中心の資料での実測です。画像が多い資料やスキャンした資料では、結果が変わる可能性があります。</li>
+</ul>
+</section>
+<section>
+<h2><span class="no"></span>正しい渡し方を知る</h2>
+<div class="step-media">
+<img src="media/step3.jpg" alt="ステップ3「正しい渡し方を知る」の説明場面">
+<video controls playsinline preload="none" poster="media/step3.jpg" src="media/step3.mp4"></video>
+<p class="cap">このステップの説明動画です<br>（画像は動画の中の1場面です）</p>
+</div>
+<ol>
+<li>減らしたい時は、形式の変換より先に、渡す量を絞ります</li>
+<li>資料は、必要なページや章だけを選んで渡します</li>
+<li>要約の使い回しは、要点だけで足りる場面に限ります</li>
+<li>何割減るかは資料の作りで変わるので、気になる数字は自分の資料で小さく測ってから判断します</li>
+</ol>
+<h3>つまずきやすい点とコツ</h3>
+<ul>
+<li>渡す前に、今回の用事に必要な部分はどこか、一度立ち止まって絞ってください。</li>
+<li>要約で足りる場面かどうかは、細部が必要かで判断します。数字や固有名詞が要る場面では、原文を渡してください。</li>
+<li>測った結果は、この特典のように記録に残しておくと、次の判断に使えます。</li>
+</ul>
+</section>
+<section>
+<h2></h2>
+<div class="warn">
+<ul style="margin:0 0 0 1.2em;">
+<li><strong>数字は資料の作りで変わります</strong>：この特典の数字は、文字中心の自作資料で測った僕の実測です。どんな資料でも同じ割合になるとは限りません</li>
+<li><strong>測っていないもの</strong>：画像が多い資料や、スキャンした資料での減り方は、今回は測っていません</li>
+<li><strong>数え方は道具で変わります</strong>：トークンの数え方は道具によって違うため、他の人の数字とそのまま比べることはできません。割合で見るのが確実です</li>
+</ul>
+</div>
+<p>数字は目安として受け取り、最後は自分の実測を信じるのが確実です。</p>
+</section>
+<footer>
+<p>マーシー｜AIで副業の時間を作る会社員<br>Instagram：@mercy_ai_fukugyo</p>
+<p>AIの使い方を、自分で確かめながら発信しています。よかったらフォローして、次の検証も受け取ってください。<br><a href="https://www.instagram.com/mercy_ai_fukugyo/">Instagramプロフィールはこちら</a></p>
+</footer>
+</main>
+<script>
+/* ステップチェック式ゲート：チェックするまで次のステップを開かない／進捗はこのブラウザに保存 */
+(function(){
+  var STORAGE_KEY = "mercy-bonus-progress-token-measure";
+  var CONFIRMS = ["自分の資料での測り方が分かっている", "実測データの内訳が見えている", "渡し方の判断ができるようになっている"];
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var steps = sections.filter(function(sec){ return sec.querySelector("h2 .no"); });
+  if (!steps.length) return;
+
+  steps.forEach(function(sec){
+    var body = document.createElement("div");
+    body.className = "step-body";
+    Array.prototype.slice.call(sec.childNodes).forEach(function(node){
+      if (node.nodeType === 1 && node.tagName === "H2") return;
+      body.appendChild(node);
+    });
+    sec.appendChild(body);
+    var badge = document.createElement("span");
+    badge.className = "gate-badge";
+    badge.textContent = "✓ 完了";
+    badge.style.display = "none";
+    sec.querySelector("h2").appendChild(badge);
+    sec._badge = badge;
+    var lock = document.createElement("div");
+    lock.className = "gate-lock-note";
+    lock.textContent = "このステップは、まだ開いていません。前のステップが終わったら、そのステップの「できたらチェック」を押してください。そうすると、ここが開きます。";
+    lock.style.display = "none";
+    sec.appendChild(lock);
+    sec._lock = lock;
+    sec._body = body;
+  });
+
+  var progress = document.createElement("div");
+  progress.className = "gate-progress";
+  progress.innerHTML = '<div class="gate-progress-text"></div>'
+    + '<div class="gate-progress-note">ステップごとに「できたらチェック」を押すと、次のステップが開きます。途中で閉じても、続きから再開できます。</div>';
+  var resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "gate-reset";
+  resetBtn.textContent = "最初からやり直す";
+  progress.appendChild(resetBtn);
+  steps[0].parentNode.insertBefore(progress, steps[0]);
+
+  var complete = document.createElement("section");
+  complete.className = "gate-complete";
+  complete.innerHTML = '<p class="big">🎉 全部のステップが終わりました！</p><p>おつかれさまでした。下の「注意点」も読んでおいてください。</p>';
+  steps[steps.length - 1].parentNode.insertBefore(complete, steps[steps.length - 1].nextSibling);
+
+  steps.forEach(function(sec, i){
+    var box = document.createElement("div");
+    box.className = "gate-check";
+    var conf = document.createElement("p");
+    conf.className = "gate-confirm";
+    conf.textContent = "ここまでで、" + CONFIRMS[i] + "はずです。できていたら、下のボタンを押してください。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-btn";
+    btn.addEventListener("click", function(){
+      if (state[i]) {
+        for (var j = i; j < state.length; j++) state[j] = false;
+      } else {
+        state[i] = true;
+      }
+      save();
+      render();
+      if (state[i] && i + 1 < steps.length) {
+        steps[i + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    box.appendChild(conf);
+    box.appendChild(btn);
+    sec._body.appendChild(box);
+    sec._btn = btn;
+  });
+
+  var state = load();
+  function load(){
+    var s = [];
+    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { s = []; }
+    if (!Array.isArray(s)) s = [];
+    var out = [];
+    var ok = true;
+    for (var i = 0; i < steps.length; i++) {
+      ok = ok && s[i] === true;
+      out.push(ok);
+    }
+    return out;
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  resetBtn.addEventListener("click", function(){
+    state = steps.map(function(){ return false; });
+    save();
+    render();
+    progress.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render(){
+    var doneCount = state.filter(Boolean).length;
+    progress.querySelector(".gate-progress-text").textContent =
+      "進み具合：" + doneCount + "／" + steps.length + " ステップ完了";
+    resetBtn.style.display = doneCount > 0 ? "" : "none";
+    steps.forEach(function(sec, i){
+      var unlocked = i === 0 || state[i - 1] === true;
+      var done = state[i] === true;
+      sec.classList.toggle("gate-locked", !unlocked);
+      sec._body.style.display = unlocked ? "" : "none";
+      sec._lock.style.display = unlocked ? "none" : "";
+      sec._badge.style.display = done ? "" : "none";
+      sec._btn.className = "gate-btn" + (done ? " is-done" : "");
+      sec._btn.textContent = done ? "☑ できました！（押すと取り消し）" : "☐ できたらチェック";
+    });
+    complete.classList.toggle("show", doneCount === steps.length);
+  }
+  render();
+})();
+</script>
+</body></html>
